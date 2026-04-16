@@ -1,0 +1,3208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The Psyche Summit 0.3 — Unlock Calm: Conquer Anxiety with gentle tools, expert guidance, and community support." />
+    <title>The Psyche Summit 0.3</title>
+    <style>
+:root{
+  --bg: #F7FBFF;
+  --surface: #FFFFFF;
+  --text: #0B1B3B;
+  --muted: rgba(11, 27, 59, .72);
+  --ring: rgba(30, 91, 214, .35);
+  --shadow: 0 10px 30px rgba(11, 27, 59, .08);
+  --hairline: rgba(11, 27, 59, .12);
+
+  /* Page-specific accents are set via a body class */
+  --accent-1: #1E5BD6; /* serene blue */
+  --accent-2: #7E57C2; /* lavender calm */
+  --growth: #2E7D32; /* growth green */
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a{ color: inherit; text-decoration: none; }
+a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+/* Accessibility: visible focus ring */
+:focus-visible{
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.skip-link{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  transform: translateY(-200%);
+}
+.skip-link:focus{ transform: translateY(0); z-index: 1000; }
+
+.wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main{
+  min-height: 100vh;
+}
+
+.hero-wrap{
+  min-height: 520px;
+}
+
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(247, 251, 255, .75);
+  border-bottom: 1px solid rgba(11, 27, 59, .08);
+}
+
+.topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 210px;
+}
+
+.logo{
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(30, 91, 214, .25), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(126, 87, 194, .20), transparent 55%),
+    linear-gradient(135deg, rgba(30, 91, 214, .22), rgba(126, 87, 194, .18));
+  border: 1px solid rgba(30, 91, 214, .25);
+}
+
+.brand-title{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-title strong{ font-size: 14px; letter-spacing: .2px; }
+.brand-title span{ font-size: 12px; color: var(--muted); }
+
+nav ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+nav a{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+}
+nav a[aria-current="page"]{
+  background: rgba(30, 91, 214, .10);
+  border-color: rgba(30, 91, 214, .18);
+  text-decoration: none;
+}
+
+.actions{
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 650;
+  letter-spacing: .1px;
+}
+
+.btn-primary{
+  background: var(--accent-1);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(30, 91, 214, .25);
+}
+.btn-primary:hover{ filter: brightness(.98); }
+
+.btn-secondary{
+  background: rgba(255,255,255,.9);
+  border-color: rgba(11, 27, 59, .14);
+  color: var(--text);
+}
+.btn-secondary:hover{ border-color: rgba(11, 27, 59, .22); }
+
+.btn-ghost{
+  background: transparent;
+  border-color: rgba(11, 27, 59, .14);
+  color: var(--text);
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+
+.section{
+  padding: 64px 0;
+}
+
+.section-tight{
+  padding: 36px 0;
+}
+
+.section h2{
+  margin: 0 0 10px 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -.2px;
+}
+.section p.lead{
+  margin: 0 0 22px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.card{
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  box-shadow: 0 1px 0 rgba(11, 27, 59, .02);
+  padding: 20px;
+}
+
+.card.soft{
+  background: linear-gradient(180deg, rgba(30, 91, 214, .06), rgba(126, 87, 194, .05));
+}
+
+.pill{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 27, 59, .12);
+  background: rgba(255, 255, 255, .72);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.hero{
+  padding: 34px 0 22px 0;
+}
+.hero-wrap{
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(11, 27, 59, .10);
+  background: linear-gradient(180deg, rgba(30, 91, 214, .08), rgba(126, 87, 194, .05));
+}
+.hero-media{
+  position: absolute;
+  inset: 0;
+}
+.hero-media video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .55;
+  filter: saturate(.95) blur(0px);
+}
+.hero-media .fallback{
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 35% 20%, rgba(30, 91, 214, .18), transparent 50%),
+    radial-gradient(circle at 70% 65%, rgba(126, 87, 194, .15), transparent 55%),
+    linear-gradient(180deg, rgba(247, 251, 255, .85), rgba(247, 251, 255, .65));
+  transform-origin: center;
+  animation: breathe 5.8s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%, 100%{ transform: scale(1); filter: saturate(.98); }
+  50%{ transform: scale(1.03); filter: saturate(1.05); }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-media .fallback{ animation: none; }
+}
+
+.hero-overlay{
+  position: relative;
+  padding: 52px 22px;
+}
+
+.hero-grid{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 900px){
+  .hero-wrap{
+    min-height: auto;
+  }
+  .hero-overlay{
+    padding: 28px 18px;
+  }
+  .hero-grid{
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hero-cta{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta .btn{
+    width: 100%;
+  }
+  .hero-side{
+    order: 2;
+  }
+  .hero-tagline{
+    margin: 14px 0 14px 0;
+    font-size: clamp(28px, 7vw, 38px);
+    letter-spacing: -1px;
+  }
+  .card{
+    padding: 18px;
+  }
+  .pill{
+    word-break: break-word;
+  }
+  .choice{
+    align-items: flex-start;
+  }
+  .choice input{
+    margin-top: 6px;
+  }
+  .badge-grid{
+    grid-template-columns: 1fr;
+  }
+  .avatars{
+    grid-template-columns: 1fr;
+  }
+  .footer-inner{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 760px){
+  .topbar{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand{
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav{
+    width: 100%;
+  }
+  nav ul{
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: none;
+    border-radius: 18px;
+    box-shadow: none;
+  }
+  nav ul.open{
+    display: flex;
+  }
+  .nav-toggle{
+    align-self: flex-end;
+  }
+  .grid{
+    grid-template-columns: 1fr;
+  }
+  .two-col,
+  .form-row,
+  .choice-list{
+    grid-template-columns: 1fr;
+  }
+  .bar-row,
+  .metric{
+    grid-template-columns: 1fr;
+  }
+  .hero-cta{
+    align-items: stretch;
+  }
+}
+
+.hero-tagline{
+  margin: 14px 0 14px 0;
+  font-size: clamp(30px, 4.2vw, 52px);
+  letter-spacing: -1px;
+}
+
+.hero-tagline .accent{
+  color: var(--accent-2);
+}
+.hero-sub{
+  margin: 0 0 22px 0;
+  color: rgba(11, 27, 59, .78);
+  font-size: 16px;
+  max-width: 56ch;
+}
+
+.hero-cta{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-side{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mini-stat{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.mini-badge{
+  width: 38px;
+  height: 38px;
+  border-radius: 16px;
+  background: rgba(30, 91, 214, .14);
+  border: 1px solid rgba(30, 91, 214, .18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.mini-stat strong{ display: block; }
+.mini-stat span{
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.two-col{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 860px){
+  .two-col{ grid-template-columns: 1fr; }
+}
+
+.form-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 680px){
+  .form-row{ grid-template-columns: 1fr; }
+}
+
+label{
+  display: block;
+  font-weight: 650;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+input[type="text"], input[type="email"], input[type="date"], select, textarea{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(11, 27, 59, .16);
+  background: rgba(255, 255, 255, .9);
+  color: var(--text);
+  font-size: 14px;
+}
+textarea{ min-height: 110px; resize: vertical; }
+
+input[type="radio"], input[type="checkbox"]{
+  width: 18px;
+  height: 18px;
+}
+
+.choice-list{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.choice{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(11, 27, 59, .10);
+  background: rgba(247, 251, 255, .55);
+}
+.choice input{ margin-top: 3px; }
+
+.progress{
+  height: 10px;
+  background: rgba(11, 27, 59, .08);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 27, 59, .10);
+}
+.progress > div{
+  height: 100%;
+  width: 0%;
+  background: var(--accent-1);
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+
+.result{
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(11, 27, 59, .14);
+  background: linear-gradient(180deg, rgba(126, 87, 194, .08), rgba(30, 91, 214, .06));
+}
+
+.badge-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 860px){
+  .badge-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.badge{
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(11, 27, 59, .12);
+  background: rgba(255,255,255,.85);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.badge .stamp{
+  width: 44px;
+  height: 44px;
+  border-radius: 18px;
+  background: rgba(30, 91, 214, .12);
+  border: 1px solid rgba(30, 91, 214, .18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+.badge h4{ margin: 0; font-size: 15px; }
+.badge p{ margin: 0; color: var(--muted); font-size: 13px; }
+.badge .claimed{
+  color: var(--growth);
+  font-weight: 750;
+}
+
+.faq details{
+  border-radius: 20px;
+  border: 1px solid rgba(11, 27, 59, .12);
+  background: rgba(255,255,255,.9);
+  padding: 14px 16px;
+}
+.faq details + details{ margin-top: 12px; }
+.faq summary{
+  cursor: pointer;
+  font-weight: 750;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker{ display: none; }
+
+.timeline{
+  position: relative;
+  padding-left: 18px;
+}
+.timeline:before{
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(30, 91, 214, .6), rgba(126, 87, 194, .35));
+}
+.event{
+  position: relative;
+  margin: 0 0 16px 0;
+  padding-left: 22px;
+}
+.event:last-child{ margin-bottom: 0; }
+.event:before{
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.85);
+  border: 2px solid rgba(30, 91, 214, .55);
+}
+.event h3{
+  margin: 0 0 6px 0;
+  font-size: 16px;
+}
+.event p{
+  margin: 0;
+  color: var(--muted);
+}
+
+.poll-bars{
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.bar-row{
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 10px;
+  align-items: center;
+}
+.bar{
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(11, 27, 59, .10);
+  overflow: hidden;
+  border: 1px solid rgba(11, 27, 59, .12);
+}
+.bar > div{
+  height: 100%;
+  width: 0%;
+  background: var(--accent-1);
+}
+
+.infographic{
+  display: grid;
+  gap: 12px;
+}
+.bars-graphic{
+  display: grid;
+  gap: 10px;
+}
+.metric{
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 10px;
+  align-items: center;
+}
+.metric .track{
+  height: 12px;
+  background: rgba(11, 27, 59, .10);
+  border: 1px solid rgba(11, 27, 59, .12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.metric .fill{
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(30, 91, 214, .85), rgba(126, 87, 194, .70));
+}
+
+.avatars{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 860px){
+  .avatars{ grid-template-columns: 1fr; }
+}
+.speaker-card{
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.avatar{
+  width: 52px;
+  height: 52px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(30, 91, 214, .25), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(126, 87, 194, .20), transparent 55%),
+    rgba(255,255,255,.8);
+  border: 1px solid rgba(11, 27, 59, .12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+.speaker-card h3{
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+.speaker-card .meta{
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 10px 0;
+}
+.speaker-card p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+video{
+  max-width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(11, 27, 59, .12);
+}
+
+.footer{
+  padding: 28px 0 44px 0;
+  color: var(--muted);
+}
+.footer-inner{
+  border-top: 1px solid rgba(11, 27, 59, .10);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 27, 59, .55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+.modal-backdrop.open{ display: flex; }
+.modal{
+  width: min(760px, 100%);
+  background: rgba(255,255,255,.96);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 24px;
+  box-shadow: 0 22px 70px rgba(0,0,0,.28);
+  padding: 18px;
+}
+.modal header{
+  position: static;
+  background: transparent;
+  border-bottom: 1px solid rgba(11, 27, 59, .10);
+  backdrop-filter: none;
+}
+.modal .modal-body{
+  padding: 14px 4px 6px 4px;
+  color: var(--muted);
+}
+.modal h3{ margin: 0 0 10px 0; color: var(--text); }
+
+.sr-only{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden{ display: none; }
+
+/* Page themes: keep accents limited per page */
+body.theme-index{ --accent-1: #1E5BD6; --accent-2: #7E57C2; }
+body.theme-agenda{ --accent-1: #1E5BD6; --accent-2: #2E7D32; }
+body.theme-speakers{ --accent-1: #1E5BD6; --accent-2: #7E57C2; }
+
+
+
+
+/* ── Mobile nav toggle ───────────────────────── */
+.nav-toggle{
+  display: none;
+  background: none;
+  border: 1px solid rgba(11,27,59,.14);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text);
+}
+@media (max-width: 680px){
+  .nav-toggle{ display: flex; align-items: center; }
+  nav ul{
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    background: rgba(247,251,255,.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 10px;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 12px 36px rgba(11,27,59,.12);
+    min-width: 200px;
+  }
+  nav ul.open{ display: flex; }
+  nav a{ width: 100%; border-radius: 12px; }
+}
+header{ position: relative; }
+
+/* ── Active nav link via IntersectionObserver ── */
+nav a.nav-active{
+  background: rgba(30,91,214,.10);
+  border-color: rgba(30,91,214,.18);
+  text-decoration: none;
+}
+
+/* ── YouTube iframe ──────────────────────────── */
+.yt-frame{
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  border: 1px solid rgba(11,27,59,.12);
+  display: block;
+}
+
+/* ── Scroll-to-top button ────────────────────── */
+#scroll-top{
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(30,91,214,.30);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 200;
+}
+#scroll-top.visible{
+  opacity: 1;
+  pointer-events: auto;
+}
+#scroll-top:hover{ transform: translateY(-3px); }
+
+/* ── Reveal-on-scroll ────────────────────────── */
+.reveal{
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.reveal.visible{
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+
+/* ── Testimonial Card Animations ────────────── */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.testimonial-card {
+  animation: slideInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.testimonial-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.testimonial-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.testimonial-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.testimonial-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.testimonial-card {
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(30, 91, 214, 0.2);
+}
+
+.testimonial-card blockquote {
+  transition: color 0.3s ease;
+}
+
+.testimonial-card:hover blockquote {
+  color: var(--accent-1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .testimonial-card {
+    animation: none;
+    opacity: 1;
+  }
+  .testimonial-card:hover {
+    transform: none;
+  }
+}
+
+/* ── Video Gallery Animations ──────────────── */
+.video-card {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(30, 91, 214, 0.15);
+}
+
+.video-card:hover .video-info {
+  background: rgba(30, 91, 214, 0.05);
+}
+
+.video-info {
+  transition: all 0.3s ease;
+  padding: 8px 0;
+}
+
+.video-thumbnail {
+  transition: all 0.3s ease;
+}
+
+.video-thumbnail img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.video-thumbnail:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.8);
+}
+
+.video-thumbnail:hover div {
+  background: rgba(255, 255, 255, 1) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .video-card {
+    animation: none;
+  }
+  .video-card:hover {
+    transform: none;
+  }
+  .video-thumbnail img {
+    transition: none;
+  }
+  .video-thumbnail:hover img {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ── Quiz Animations ───────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#anxiety-quiz-form {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.quiz-question {
+  animation: fadeInUp 0.5s ease-out;
+  min-height: 200px;
+}
+
+.quiz-question.hidden {
+  display: none;
+}
+
+.choice {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: rgba(30, 91, 214, 0.08);
+  border-color: rgba(30, 91, 214, 0.3);
+}
+
+.choice input:checked + label {
+  color: var(--accent-1);
+  font-weight: 700;
+}
+
+.choice input[type="radio"]:checked {
+  transform: scale(1.2);
+}
+
+#quiz-progress > div {
+  transition: width 0.4s ease;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+.quiz-nav-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quiz-nav-buttons button {
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.quiz-nav-buttons button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 91, 214, 0.2);
+}
+
+.quiz-nav-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quiz-nav-buttons .btn-next {
+  animation: slideInLeft 0.3s ease-out 0.2s backwards;
+}
+
+.quiz-counter {
+  text-align: center;
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.choice-list.hidden {
+  display: none !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+#anxiety-quiz-form {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.choice {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: rgba(30, 91, 214, 0.08);
+  border-color: rgba(30, 91, 214, 0.3);
+}
+
+.choice input:checked + label {
+  color: var(--accent-1);
+  font-weight: 700;
+}
+
+.choice input[type="radio"] {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choice input[type="radio"]:checked {
+  transform: scale(1.2);
+}
+
+#quiz-progress > div {
+  transition: width 0.4s ease;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+#quiz-submit {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#quiz-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(30, 91, 214, 0.3);
+}
+
+#quiz-result {
+  animation: fadeInUp 0.5s ease-out;
+  border: 2px solid rgba(30, 91, 214, 0.2);
+  background: linear-gradient(135deg, rgba(30, 91, 214, 0.05), rgba(126, 87, 194, 0.05));
+}
+
+#quiz-result h3 {
+  color: var(--accent-1);
+  animation: slideInLeft 0.4s ease-out;
+}
+
+#quiz-score {
+  font-size: 2.5em;
+  font-weight: 900;
+  color: var(--accent-1);
+  display: inline-block;
+  animation: scaleIn 0.5s ease-out 0.2s backwards;
+}
+
+#quiz-band {
+  color: var(--accent-2);
+  font-size: 1.3em;
+  animation: slideInRight 0.4s ease-out 0.3s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anxiety-quiz-form, #quiz-result { animation: none; }
+  .choice { transition: none; }
+  #quiz-progress > div { transition: none; }
+  #quiz-submit { transition: none; }
+  .choice input[type="radio"]:checked { transform: none; }
+  #quiz-submit:hover { transform: none; }
+}
+
+/* ── Grid responsive fix ─────────────────────── */
+@media (max-width: 700px){
+  .grid > [style*="grid-column: span 7"],
+  .grid > [style*="grid-column: span 5"],
+  .grid > [style*="grid-column: span 6"]{
+    grid-column: span 12 !important;
+  }
+}
+
+</style>
+    <script>
+/* Shared client-side interactivity for the Psyche Summit 0.3 */
+
+(function () {
+  // Online behavior: no local persistence (no localStorage).
+
+  function $(sel, root = document) {
+    return root.querySelector(sel);
+  }
+  function $all(sel, root = document) {
+    return Array.from(root.querySelectorAll(sel));
+  }
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function formatPercent(p) {
+    return `${Math.round(p)}%`;
+  }
+
+  // In-memory state only (resets on refresh).
+  const state = {
+    quizLastScore: null,
+    quizBadgeEligible: {
+      breathNavigator: false,
+      groundingGuardian: false,
+      curiosityExplorer: false
+    },
+    claimedBadges: new Set(),
+    pollVotes: {
+      breathe: 0,
+      talk: 0,
+      walk: 0,
+      journal: 0
+    }
+  };
+
+  function computeQuizScore(form) {
+    // PSS-based scoring: 7 questions, values already reversed for q3 & q4
+    let total = 0;
+    for (let i = 1; i <= 7; i++) {
+      const checked = $(`input[type='radio'][name='q${i}']:checked`, form);
+      if (checked && checked.value) {
+        total += Number(checked.value);
+      }
+    }
+    return total;
+  }
+
+  function quizBand(score) {
+    if (score <= 9) {
+      return {
+        label: "Calm Builder",
+        description: "You’re practicing recovery-ready skills. Keep momentum with small, steady steps.",
+        next: "Try the Symptom Checker to choose a gentle plan for today."
+      };
+    }
+    if (score <= 19) {
+      return {
+        label: "Steady Growth",
+        description: "You’re building insight and resilience. You’ll benefit from consistent grounding tools.",
+        next: "Explore badge tips below and complete one grounding routine."
+      };
+    }
+    return {
+      label: "Needs Support",
+      description: "You may be experiencing intense anxiety. Gentle support tools can help in the moment.",
+      next: "Take the Free Anxiety Quiz again after trying a grounding step—then consider reaching out for help."
+    };
+  }
+
+  function badgeEligibility(score) {
+    // Badge eligibility based on PSS score
+    return {
+      breathNavigator: score <= 7,
+      groundingGuardian: score >= 8 && score <= 14,
+      curiosityExplorer: score >= 15
+    };
+  }
+
+  function renderBadgeClaimsUI() {
+    const container = $("#badge-gallery");
+    if (!container) return;
+
+    const items = $all("[data-badge-id]", container);
+    for (const el of items) {
+      const id = el.getAttribute("data-badge-id");
+      const claimed = state.claimedBadges.has(id);
+      const claimedEl = $(".claimed", el);
+      if (claimedEl) claimedEl.textContent = claimed ? "Claimed" : "";
+      el.setAttribute("aria-label", claimed ? "Badge claimed" : "Badge available");
+
+      // Small visual feedback for eligibility (no storage).
+      const btn = el.querySelector("[data-claim-badge]");
+      if (btn) {
+        const eligible = state.quizBadgeEligible[id] === true;
+        btn.disabled = claimed ? true : !eligible;
+        btn.setAttribute("aria-disabled", btn.disabled ? "true" : "false");
+        btn.style.opacity = btn.disabled ? "0.6" : "1";
+      }
+    }
+  }
+
+  function attachQuiz() {
+    const quizForm = $("#anxiety-quiz-form");
+    const quizResult = $("#quiz-result");
+    if (!quizForm || !quizResult) return;
+
+    // One-at-a-time quiz mode for 7 questions
+    let currentQuestion = 1;
+    const totalQuestions = 7;
+    const nextBtn = $("#quiz-next");
+    const prevBtn = $("#quiz-prev");
+    const submitBtn = $("#quiz-submit");
+    const questionCounter = $("#quiz-question-num");
+
+    function updateQuizView() {
+      // Show/hide questions
+      const allQuestions = $all(".quiz-question", quizForm);
+      allQuestions.forEach((q) => {
+        const qNum = Number(q.getAttribute("data-question"));
+        if (qNum === currentQuestion) {
+          q.classList.remove("hidden");
+          q.style.display = "block";
+        } else {
+          q.classList.add("hidden");
+          q.style.display = "none";
+        }
+      });
+
+      // Update counter
+      if (questionCounter) questionCounter.textContent = currentQuestion;
+
+      // Update buttons
+      if (prevBtn) prevBtn.style.display = currentQuestion > 1 ? "inline-block" : "none";
+      if (nextBtn) nextBtn.style.display = currentQuestion < totalQuestions ? "inline-block" : "none";
+      if (submitBtn) submitBtn.style.display = currentQuestion === totalQuestions ? "inline-block" : "none";
+
+      // Update progress bar
+      const progress = $("#quiz-progress");
+      if (progress) {
+        const bar = $("div", progress);
+        const pct = (currentQuestion / totalQuestions) * 100;
+        if (bar) bar.style.width = `${clamp(pct, 0, 100)}%`;
+      }
+    }
+
+    // Initialize view
+    updateQuizView();
+
+    // Next button
+    if (nextBtn) {
+      nextBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        // Check if current question is answered
+        const currentInputs = $all(`input[name="q${currentQuestion}"]`, quizForm);
+        const isAnswered = Array.from(currentInputs).some(i => i.checked);
+        
+        if (!isAnswered) {
+          alert("Please select an answer before continuing.");
+          return;
+        }
+        
+        if (currentQuestion < totalQuestions) {
+          currentQuestion++;
+          updateQuizView();
+          quizForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    // Previous button
+    if (prevBtn) {
+      prevBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (currentQuestion > 1) {
+          currentQuestion--;
+          updateQuizView();
+          quizForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    // Submit button
+    if (submitBtn) {
+      submitBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        
+        // Check if last question is answered
+        const lastInputs = $all(`input[name="q${currentQuestion}"]`, quizForm);
+        const isAnswered = Array.from(lastInputs).some(i => i.checked);
+        
+        if (!isAnswered) {
+          alert("Please select an answer before submitting.");
+          return;
+        }
+        
+        const score = computeQuizScore(quizForm);
+        const band = quizBand(score);
+
+        const badgeHints = badgeEligibility(score);
+        state.quizLastScore = score;
+        state.quizBadgeEligible = badgeHints;
+        state.claimedBadges = new Set();
+        
+        // Show result section
+        quizForm.style.display = "none";
+        quizResult.style.display = "block";
+
+        const scoreEl = $("#quiz-score");
+        const bandEl = $("#quiz-band");
+        const recEl = $("#quiz-recommendation");
+        if (scoreEl) scoreEl.textContent = String(score) + " / 28";
+        if (bandEl) bandEl.textContent = band.label;
+        if (recEl) recEl.textContent = band.description + " " + band.next;
+
+        renderBadgeClaimsUI();
+        quizResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    // Reset button
+    const resetBtn = $("#quiz-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        // Reset form
+        $all("input[type='radio']", quizForm).forEach(i => i.checked = false);
+        currentQuestion = 1;
+        updateQuizView();
+        quizForm.style.display = "block";
+        quizResult.style.display = "none";
+        quizForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    // Auto-focus next button after selection
+    const inputs = $all("input[type='radio']", quizForm);
+    inputs.forEach((i) => {
+      i.addEventListener("change", () => {
+        if (nextBtn && currentQuestion < totalQuestions) {
+          setTimeout(() => nextBtn.focus(), 100);
+        }
+      });
+    });
+  }
+
+  function attachBadgeClaim() {
+    const container = $("#badge-gallery");
+    if (!container) return;
+
+    container.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+      const btn = target.closest("[data-claim-badge]");
+      if (!btn) return;
+      e.preventDefault();
+
+      const badgeId = btn.getAttribute("data-claim-badge");
+      if (!badgeId) return;
+
+      const eligible = state.quizBadgeEligible || badgeEligibility(0);
+      if (!eligible[badgeId] || eligible[badgeId] !== true) {
+        const live = $("#badge-live");
+        if (live) live.textContent = "Take the quiz to unlock this badge.";
+        return;
+      }
+
+      state.claimedBadges.add(badgeId);
+
+      renderBadgeClaimsUI();
+
+      const live = $("#badge-live");
+      if (live) live.textContent = "Badge claimed. You earned a calm skill set.";
+    });
+
+    const resetBtn = $("#badge-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        state.claimedBadges = new Set();
+        state.quizBadgeEligible = {
+          breathNavigator: false,
+          groundingGuardian: false,
+          curiosityExplorer: false
+        };
+        const quizResult = $("#quiz-result");
+        if (quizResult) quizResult.classList.add("hidden");
+        renderBadgeClaimsUI();
+        const live = $("#badge-live");
+        if (live) live.textContent = "Badges reset.";
+      });
+    }
+  }
+
+  function attachSymptomChecker() {
+    const form = $("#symptom-checker-form");
+    const result = $("#symptom-result");
+    if (!form || !result) return;
+
+    const submitBtn = $("#symptom-submit");
+    if (!submitBtn) return;
+
+    submitBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const checks = $all("input[type='checkbox'][name='symptoms']", form);
+      const selected = checks.filter((c) => c.checked).map((c) => c.value);
+      const count = selected.length;
+
+      const risk = count <= 2 ? "Low" : count <= 4 ? "Moderate" : "High";
+      const breathe = count <= 4;
+      const grounding = count >= 2;
+
+      const headline = $("#symptom-headline");
+      const score = $("#symptom-score");
+      const riskEl = $("#symptom-risk");
+      const planEl = $("#symptom-plan");
+      const tipsEl = $("#symptom-tips");
+
+      if (headline) headline.textContent = `Your check-in: ${risk} intensity`;
+      if (score) score.textContent = `${count} selected`;
+      if (riskEl) riskEl.textContent = risk;
+
+      const plan = [
+        breathe ? "Breathing practice (60–90 seconds)" : null,
+        grounding ? "Grounding cue (5-4-3-2-1)" : null,
+        "Gentle self-talk + one supportive next step"
+      ].filter(Boolean);
+
+      if (planEl) planEl.innerHTML = `<strong>Today’s micro-plan:</strong><br>${plan.map((x) => `• ${x}`).join("<br>")}`;
+
+      const tips = [
+        `If you can, sit with both feet on the floor and exhale slowly.`,
+        `Name one safe detail in your surroundings (color, sound, or shape).`,
+        `Consider reaching out if symptoms feel overwhelming or persistent.`
+      ];
+      if (tipsEl) tipsEl.innerHTML = tips.map((t) => `• ${t}`).join("<br>");
+
+      // Simple infographic mapping to three metrics.
+      const breathingMetric = breathe ? 72 : 48;
+      const groundingMetric = grounding ? 68 : 40;
+      const supportMetric = risk === "High" ? 86 : risk === "Moderate" ? 64 : 48;
+
+      const b1 = $("#infographic-breathing");
+      const b2 = $("#infographic-grounding");
+      const b3 = $("#infographic-support");
+      if (b1) b1.style.width = `${clamp(breathingMetric, 0, 100)}%`;
+      if (b2) b2.style.width = `${clamp(groundingMetric, 0, 100)}%`;
+      if (b3) b3.style.width = `${clamp(supportMetric, 0, 100)}%`;
+
+      // Badge suggestions: show in the result.
+      const suggested = [];
+      if (breathe) suggested.push("Breath Navigator");
+      if (grounding) suggested.push("Grounding Guardian");
+      if (risk === "High") suggested.push("Curiosity Explorer");
+
+      const suggestedEl = $("#symptom-badges");
+      if (suggestedEl) suggestedEl.textContent = suggested.join(", ");
+
+      result.classList.remove("hidden");
+
+      const live = $("#symptom-live");
+      if (live) live.textContent = `Symptom check complete. Intensity: ${risk}.`;
+    });
+  }
+
+  function attachPoll() {
+    const poll = $("#support-poll");
+    if (!poll) return;
+
+    const form = $("#poll-form");
+    const resultWrap = $("#poll-results");
+    const submitBtn = $("#poll-submit");
+    const live = $("#poll-live");
+    if (!form || !submitBtn) return;
+
+    const renderFromVotes = (votes) => {
+      const total = Object.values(votes).reduce((a, b) => a + b, 0) || 0;
+      const rows = $all("[data-poll-row]");
+      for (const row of rows) {
+        const id = row.getAttribute("data-poll-row");
+        const count = votes[id] || 0;
+        const pct = total ? (count / total) * 100 : 0;
+        const label = $(".poll-count", row);
+        const barFill = $(".poll-bar-fill", row);
+        if (label) label.textContent = total ? `${count} (${formatPercent(pct)})` : "0 (0%)";
+        if (barFill) barFill.style.width = `${clamp(pct, 0, 100)}%`;
+      }
+
+      if (total > 0 && resultWrap) resultWrap.classList.remove("hidden");
+    };
+
+    renderFromVotes(state.pollVotes);
+
+    submitBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const checked = $(`input[type='radio'][name='pollOption']:checked`, form);
+      if (!checked) {
+        if (live) live.textContent = "Please select an option.";
+        return;
+      }
+      const id = checked.value;
+      if (!state.pollVotes[id]) state.pollVotes[id] = 0;
+      state.pollVotes[id] += 1;
+
+      renderFromVotes(state.pollVotes);
+      if (live) live.textContent = "Thanks for voting. Your choice helps others see what works.";
+    });
+  }
+
+  function attachDownloadsModal() {
+    const modal = $("#download-modal");
+    if (!modal) return;
+    const backdrop = modal.closest(".modal-backdrop");
+
+    const links = $all("[data-download-template]");
+    for (const a of links) {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const templateId = a.getAttribute("data-download-template");
+        const title = a.getAttribute("data-download-title") || "Download";
+
+        const body = $(".modal-body", modal);
+        if (body) body.innerHTML = `<p>${title} is ready. Your browser will download a small text file.</p>`;
+
+        openModal(backdrop);
+
+        // Create a small downloadable file.
+        const templates = {
+          breathing: {
+            filename: "PsycheSummit-Breathing-Guide.txt",
+            text:
+              "Psyche Summit 0.3: Gentle Breathing\n\n1) Inhale through your nose for 4\n2) Exhale slowly for 6\n3) Repeat for 6 rounds\n\nTip: If it feels uncomfortable, reduce counts and focus on a calm exhale."
+          },
+          grounding: {
+            filename: "PsycheSummit-Grounding-Worksheet.txt",
+            text:
+              "Psyche Summit 0.3: 5-4-3-2-1 Grounding\n\n5 things you can see:\n4 things you can feel:\n3 things you can hear:\n2 things you can smell:\n1 thing you can taste:\n\nWrite one sentence about what feels safer right now."
+          },
+          journal: {
+            filename: "PsycheSummit-Anxiety-Journal-Prompt.txt",
+            text:
+              "Psyche Summit 0.3: Anxiety Journal Prompt\n\nWhat is my anxiety trying to protect me from?\nWhat is one true detail I can trust?\nWhat is one tiny next step that supports calm?"
+          }
+        };
+
+        const tpl = templates[templateId] || templates.breathing;
+        const blob = new Blob([tpl.text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        // Download right away for usefulness; close modal after a moment.
+        const dl = document.createElement("a");
+        dl.href = url;
+        dl.download = tpl.filename;
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+        URL.revokeObjectURL(url);
+
+        window.setTimeout(() => closeModal(backdrop), 900);
+      });
+    }
+  }
+
+  function openModal(backdrop) {
+    if (!backdrop) return;
+    backdrop.classList.add("open");
+    const closeBtn = backdrop.querySelector("[data-modal-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(backdrop) {
+    if (!backdrop) return;
+    backdrop.classList.remove("open");
+  }
+
+  function attachModalClose() {
+    const backdrops = $all(".modal-backdrop");
+    for (const b of backdrops) {
+      b.addEventListener("click", (e) => {
+        if (e.target === b) closeModal(b);
+      });
+      const closeBtn = $("[data-modal-close]", b);
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeModal(b);
+        });
+      }
+    }
+  }
+
+  function attachCountdown() {
+    const el = $("#countdown");
+    if (!el) return;
+
+    const targetStr = el.getAttribute("data-countdown-to") || "";
+    let target = Number.NaN;
+
+    if (targetStr) {
+      target = new Date(targetStr).getTime();
+    } else {
+      const daysFromNowStr = el.getAttribute("data-countdown-days-from-now") || "";
+      const daysFromNow = Number(daysFromNowStr);
+      if (Number.isFinite(daysFromNow)) {
+        target = Date.now() + daysFromNow * 24 * 60 * 60 * 1000;
+      }
+    }
+
+    if (!Number.isFinite(target)) return;
+
+    const daysEl = $("#countdown-days");
+    const hoursEl = $("#countdown-hours");
+    const minsEl = $("#countdown-minutes");
+    const secsEl = $("#countdown-seconds");
+
+    const endMsg = el.getAttribute("data-countdown-end-message") || "Join 1,000+ Minds Transforming Anxiety.";
+    const endWrap = $("#countdown-finished");
+    const endTextEl = $("#countdown-end-text");
+    if (endTextEl) endTextEl.textContent = endMsg;
+
+    const tick = () => {
+      const now = Date.now();
+      const remaining = Math.max(0, target - now);
+
+      const seconds = Math.floor(remaining / 1000);
+      const days = Math.floor(seconds / (3600 * 24));
+      const hours = Math.floor((seconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+
+      if (daysEl) daysEl.textContent = String(days);
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minsEl) minsEl.textContent = String(minutes).padStart(2, "0");
+      if (secsEl) secsEl.textContent = String(secs).padStart(2, "0");
+
+      if (remaining <= 0) {
+        if (endWrap) endWrap.classList.remove("hidden");
+        const idsToHide = ["countdown-days", "countdown-hours", "countdown-minutes", "countdown-seconds"];
+        for (const id of idsToHide) {
+          const v = $("#" + id);
+          const row = v ? v.closest(".bar-row") : null;
+          if (row) row.classList.add("hidden");
+        }
+      }
+    };
+
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  function attachFAQLive() {
+    // No-op: using <details>/<summary> is keyboard accessible by default.
+  }
+
+  function attachBreathReset() {
+    const wrap = $("#breath-reset");
+    if (!wrap) return;
+
+    const startBtn = $("#breath-start", wrap);
+    const pauseBtn = $("#breath-pause", wrap);
+    const stageEl = $("#breath-stage", wrap);
+    const timeLeftEl = $("#breath-time-left", wrap);
+    const cyclesEl = $("#breath-cycles", wrap);
+    const progress = $("#breath-progress", wrap);
+
+    const durSelect = $("#breath-duration", wrap);
+    const inhaleSeconds = 4;
+    const exhaleSeconds = 6;
+    const cycleSeconds = inhaleSeconds + exhaleSeconds;
+
+    let running = false;
+    let remainingSec = 0;
+    let startAt = 0;
+    let tickId = null;
+    let cyclesCompleted = 0;
+
+    function setProgress(pct) {
+      if (!progress) return;
+      const bar = $("div", progress);
+      if (bar) bar.style.width = `${clamp(pct, 0, 100)}%`;
+    }
+
+    function stageForElapsed(elapsedSec) {
+      const within = elapsedSec % cycleSeconds;
+      // 0..3 inhale, 4..9 exhale
+      if (within < inhaleSeconds) return "Inhale (4)";
+      return "Exhale (6)";
+    }
+
+    function totalSeconds() {
+      const v = Number(durSelect?.value || 2);
+      return clamp(v, 1, 5) * 60;
+    }
+
+    function renderStage() {
+      const elapsed = Math.floor((Date.now() - startAt) / 1000);
+      if (running) stageEl.textContent = stageForElapsed(elapsed);
+      timeLeftEl.textContent = String(Math.max(0, remainingSec));
+      if (cyclesEl) cyclesEl.textContent = String(cyclesCompleted);
+
+      if (progress) {
+        const pct = ((totalSeconds() - remainingSec) / totalSeconds()) * 100;
+        setProgress(pct);
+      }
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      remainingSec = totalSeconds();
+      cyclesCompleted = 0;
+      startAt = Date.now();
+      if (startBtn) startBtn.disabled = true;
+      if (pauseBtn) pauseBtn.disabled = false;
+
+      stageEl.textContent = "Inhale (4)";
+      if (timeLeftEl) timeLeftEl.textContent = String(remainingSec);
+      if (cyclesEl) cyclesEl.textContent = "0";
+      setProgress(0);
+
+      tickId = window.setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startAt) / 1000);
+        remainingSec = Math.max(0, totalSeconds() - elapsed);
+
+        // Increment cycle counter when crossing boundaries.
+        const before = Math.floor((elapsed - 1) / cycleSeconds);
+        const after = Math.floor(elapsed / cycleSeconds);
+        if (after > before) cyclesCompleted = after;
+
+        if (remainingSec <= 0) {
+          stageEl.textContent = "Done. Gentle exhale.";
+          if (pauseBtn) pauseBtn.disabled = true;
+          if (startBtn) startBtn.disabled = false;
+          running = false;
+          if (tickId) window.clearInterval(tickId);
+          setProgress(100);
+          return;
+        }
+
+        stageEl.textContent = stageForElapsed(elapsed);
+        timeLeftEl.textContent = String(remainingSec);
+        if (cyclesEl) cyclesEl.textContent = String(cyclesCompleted);
+
+        if (progress) {
+          const pct = ((totalSeconds() - remainingSec) / totalSeconds()) * 100;
+          setProgress(pct);
+        }
+      }, 250);
+    }
+
+    function pause() {
+      if (!running) return;
+      running = false;
+      if (tickId) window.clearInterval(tickId);
+      if (pauseBtn) pauseBtn.disabled = true;
+      if (startBtn) startBtn.disabled = false;
+    }
+
+    if (startBtn) startBtn.addEventListener("click", (e) => { e.preventDefault(); start(); });
+    if (pauseBtn) pauseBtn.addEventListener("click", (e) => { e.preventDefault(); pause(); });
+
+    // Initialize disabled state.
+    if (pauseBtn) pauseBtn.disabled = true;
+  }
+
+  function attachGroundingGuide() {
+    const wrap = $("#grounding-guide");
+    if (!wrap) return;
+
+    const checkboxes = $all("input[type='checkbox'][data-gg-category]", wrap);
+    const status = $("#grounding-status", wrap);
+    const nextPrompt = $("#grounding-next-prompt", wrap);
+    const progress = $("#grounding-progress", wrap);
+
+    const setProgress = (pct) => {
+      if (!progress) return;
+      const bar = $("div", progress);
+      if (bar) bar.style.width = `${clamp(pct, 0, 100)}%`;
+    };
+
+    const update = () => {
+      const total = checkboxes.length || 1;
+      const done = checkboxes.filter((c) => c.checked).length;
+      const pct = (done / total) * 100;
+      setProgress(pct);
+
+      if (status) status.textContent = `Found ${done} of ${total}.`;
+
+      // Find first unchecked category and provide gentle prompt.
+      const firstUnchecked = checkboxes.find((c) => !c.checked);
+      if (!firstUnchecked) {
+        if (nextPrompt) nextPrompt.textContent = "Nice work. Take one slow breath. You did something kind for yourself.";
+      } else {
+        const cat = firstUnchecked.getAttribute("data-gg-category") || "something";
+        const map = {
+          see: "Look for something you can see.",
+          feel: "Notice something you can feel (texture, temperature, pressure).",
+          hear: "Listen for something you can hear.",
+          smell: "Smell something nearby (even faint).",
+          taste: "Taste something (water counts)."
+        };
+        if (nextPrompt) nextPrompt.textContent = map[cat] || "Pick the next safe detail.";
+      }
+    };
+
+    for (const c of checkboxes) {
+      c.addEventListener("change", update);
+    }
+    update();
+  }
+
+  function attachCalmActionPicker() {
+    const wrap = $("#calm-action-picker");
+    if (!wrap) return;
+
+    const pickBtns = $all("[data-pick-action]", wrap);
+    const stepsEl = $("#calm-action-steps", wrap);
+    const timerBtn = $("#calm-action-start-timer", wrap);
+    const timerStatus = $("#calm-action-timer-status", wrap);
+
+    const actions = {
+      water: {
+        title: "Hydrate gently",
+        steps: ["Drink a small glass of water (or take 5 slow sips).", "Wash your hands or splash your face if it feels soothing.", "Breathe out slowly once after each step."]
+      },
+      tidy: {
+        title: "Tiny reset (3 minutes)",
+        steps: ["Pick one surface (desk, table, or bed corner).", "Clear 5 items only—stop when you reach five.", "Place one “easy to find” item back where it belongs."]
+      },
+      message: {
+        title: "Reach one safe person",
+        steps: ["Send one text: “No need to fix it. I just need support.”", "If messaging is hard, send a short emoji + one sentence.", "Breathe before you hit send."]
+      },
+      outside: {
+        title: "Step outside for 2 minutes",
+        steps: ["Stand or sit where you can feel air/movement.", "Notice 3 details: light, sound, and one shape.", "Exhale slowly once and return when you’re ready."]
+      }
+    };
+
+    let actionTimer = null;
+    let timerRunning = false;
+
+    for (const b of pickBtns) {
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = b.getAttribute("data-pick-action");
+        const act = actions[id];
+        if (!act) return;
+
+        if (stepsEl) {
+          stepsEl.innerHTML = `<strong>Selected:</strong> ${act.title}<br><span style="color: rgba(11, 27, 59, .72);">Do this gently:</span><br>${act.steps.map((s) => `• ${s}`).join("<br>")}`;
+        }
+        if (timerStatus) timerStatus.textContent = "Press “Start timer” when you’re ready.";
+      });
+    }
+
+    if (timerBtn) {
+      timerBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (timerRunning) return;
+        timerRunning = true;
+        const durationSec = 180;
+        let remaining = durationSec;
+
+        if (timerStatus) timerStatus.textContent = "Timer started. You’re doing enough.";
+
+        if (actionTimer) window.clearInterval(actionTimer);
+        actionTimer = window.setInterval(() => {
+          remaining -= 1;
+          if (timerStatus) timerStatus.textContent = `Time left: ${Math.ceil(remaining / 60)}:${String(remaining % 60).padStart(2, "0")} (gentle pace)`;
+
+          if (remaining <= 0) {
+            timerRunning = false;
+            if (timerStatus) timerStatus.textContent = "Done. Take one slow exhale.";
+            if (actionTimer) window.clearInterval(actionTimer);
+          }
+        }, 1000);
+      });
+    }
+  }
+
+  function attachVideoThumbnails() {
+    const thumbnails = $all(".video-thumbnail");
+    for (const thumb of thumbnails) {
+      const videoId = thumb.getAttribute("data-video-id");
+      if (!videoId) continue;
+
+      thumb.addEventListener("click", (e) => {
+        e.preventDefault();
+        
+        // Check if already replaced
+        if (thumb.querySelector("iframe")) return;
+
+        // Create iframe
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText = "position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;";
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        iframe.title = thumb.getAttribute("data-video-id");
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+
+        // Replace contents
+        thumb.innerHTML = "";
+        thumb.appendChild(iframe);
+      });
+
+      // Add keyboard support
+      thumb.setAttribute("tabindex", "0");
+      thumb.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          thumb.click();
+        }
+      });
+    }
+  }
+
+  function init() {
+    renderBadgeClaimsUI();
+    attachQuiz();
+    attachBadgeClaim();
+    attachSymptomChecker();
+    attachPoll();
+    attachCountdown();
+    attachDownloadsModal();
+    attachModalClose();
+    attachFAQLive();
+    attachBreathReset();
+    attachGroundingGuide();
+    attachCalmActionPicker();
+    attachVideoThumbnails();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+
+  /* ── Mobile nav toggle ─────────────────────── */
+  (function(){
+    const btn = document.getElementById('nav-toggle');
+    const navUl = document.querySelector('nav ul');
+    if (!btn || !navUl) return;
+    btn.addEventListener('click', () => {
+      const open = navUl.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (!btn.contains(e.target) && !navUl.contains(e.target)) {
+        navUl.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+  /* ── Active nav via IntersectionObserver ───── */
+  (function(){
+    const sections = document.querySelectorAll('section[id], main[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    if (!sections.length || !navLinks.length) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('nav-active'));
+          const active = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('nav-active');
+        }
+      });
+    }, { threshold: 0.25 });
+    sections.forEach(s => io.observe(s));
+  })();
+
+  /* ── Scroll-to-top ─────────────────────────── */
+  (function(){
+    const btn = document.createElement('button');
+    btn.id = 'scroll-top';
+    btn.setAttribute('aria-label', 'Scroll to top');
+    btn.innerHTML = '&#8679;';
+    document.body.appendChild(btn);
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+
+  /* ── Reveal-on-scroll ──────────────────────── */
+  (function(){
+    const els = document.querySelectorAll('.card, .event, .badge, figure');
+    if (!els.length) return;
+    els.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+  })();
+
+</script>
+  </head>
+  <body class="theme-index">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+      <div class="wrap">
+        <div class="topbar">
+          <div class="brand" aria-label="The Psyche Summit 0.3">
+            <div class="logo" aria-hidden="true"></div>
+            <div class="brand-title">
+              <strong>The Psyche Summit 0.3</strong>
+              <span>Unlock Calm. Conquer Anxiety.</span>
+            </div>
+          </div>
+
+          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle">☰</button>
+          <nav aria-label="Primary navigation">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#agenda">Anxiety Track</a></li>
+              <li><a href="#speakers">Speakers</a></li>
+              <li><a href="#resources">Resources</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero section-tight" aria-label="Hero">
+        <div class="hero-wrap">
+          <div class="hero-media" aria-hidden="true">
+            <div class="fallback"></div>
+          </div>
+
+          <div class="hero-overlay">
+            <div class="hero-grid">
+              <div>
+                <div class="pill" style="margin-bottom: 14px;">
+                  A calm, science-informed community experience
+                </div>
+
+                <h1 class="hero-tagline">
+                  Unlock Calm: <span class="accent">Conquer Anxiety</span> at Psyche Summit 0.3
+                </h1>
+
+                <p class="hero-sub">
+                  Gentle guidance, interactive tools, and expert-led “Anxiety Track” sessions designed to help you
+                  feel safer—step by step.
+                </p>
+
+                <div class="hero-cta">
+                  <a class="btn btn-secondary" href="#quiz-section" id="hero-quiz-cta">
+                    Take Free Anxiety Quiz
+                  </a>
+                  <a class="btn btn-primary" href="#agenda" aria-label="Explore Anxiety Track agenda">
+                    Explore Anxiety Track
+                  </a>
+                </div>
+
+                <p class="hero-sub" style="margin-top: 14px; font-size: 14px; max-width: 62ch;">
+                  Quick tools designed to help you feel safer right now—no sign-up required.
+                </p>
+              </div>
+
+              <aside class="hero-side" aria-label="Quick benefits">
+                <div class="card soft">
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">1</div>
+                    <div>
+                      <strong>Check in gently</strong>
+                      <span>Symptom checker helps you choose a calm next step.</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">2</div>
+                    <div>
+                      <strong>Get your plan</strong>
+                      <span>Quiz results translate into supportive routines.</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">3</div>
+                    <div>
+                      <strong>Earn calm badges</strong>
+                      <span>Motivation you can feel—no pressure, just progress.</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Social proof">
+        <div class="grid" style="align-items: start;">
+          <div style="grid-column: span 7;">
+            <h2>Guided Stress Reduction Videos</h2>
+            <p class="lead">
+              Expert-led videos to calm your nervous system. Choose what works for you.
+            </p>
+
+            <div class="video-gallery" style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <!-- Video 1 -->
+              <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.1s backwards;">
+                <div class="video-thumbnail" data-video-id="z6X5oEIg6Ak" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                  <img src="https://img.youtube.com/vi/z6X5oEIg6Ak/mqdefault.jpg" alt="10-Minute Meditation" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" />
+                  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;">
+                    <span style="font-size: 24px;">▶</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p style="margin: 0; font-weight: 600; font-size: 14px;">10-Minute Meditation</p>
+                  <p style="margin: 4px 0 0 0; font-size: 12px; color: rgba(11, 27, 59, .6);">Goodful • 10 min</p>
+                </div>
+              </div>
+
+              <!-- Video 2 -->
+              <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.2s backwards;">
+                <div class="video-thumbnail" data-video-id="MIr3RsUWrdo" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                  <img src="https://img.youtube.com/vi/MIr3RsUWrdo/mqdefault.jpg" alt="Mindful Movement" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" />
+                  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;">
+                    <span style="font-size: 24px;">▶</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p style="margin: 0; font-weight: 600; font-size: 14px;">Mindful Movement Journey</p>
+                  <p style="margin: 4px 0 0 0; font-size: 12px; color: rgba(11, 27, 59, .6);">Mindful Movement • 20 min</p>
+                </div>
+              </div>
+
+              <!-- Video 3 -->
+              <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.3s backwards;">
+                <div class="video-thumbnail" data-video-id="79kpoGF8KWU" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                  <img src="https://img.youtube.com/vi/79kpoGF8KWU/mqdefault.jpg" alt="Sleep Easy Healing Music" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" />
+                  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;">
+                    <span style="font-size: 24px;">▶</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p style="margin: 0; font-weight: 600; font-size: 14px;">Sleep Easy Healing Music</p>
+                  <p style="margin: 4px 0 0 0; font-size: 12px; color: rgba(11, 27, 59, .6);">Sleep Easy Relax • 3 hours</p>
+                </div>
+              </div>
+
+              <!-- Video 4 -->
+              <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.4s backwards;">
+                <div class="video-thumbnail" data-video-id="grfXR6FAsI8" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                  <img src="https://img.youtube.com/vi/grfXR6FAsI8/mqdefault.jpg" alt="Box Breathing Technique" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" />
+                  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;">
+                    <span style="font-size: 24px;">▶</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p style="margin: 0; font-weight: 600; font-size: 14px;">Box Breathing Technique</p>
+                  <p style="margin: 4px 0 0 0; font-size: 12px; color: rgba(11, 27, 59, .6);">Therapy in a Nutshell • 3 min</p>
+                </div>
+              </div>
+
+              <!-- Video 5 -->
+              <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.5s backwards;">
+                <div class="video-thumbnail" data-video-id="w4tlGeSrcNw" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                  <img src="https://img.youtube.com/vi/w4tlGeSrcNw/mqdefault.jpg" alt="Full Body Scan" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" />
+                  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;">
+                    <span style="font-size: 24px;">▶</span>
+                  </div>
+                </div>
+                <div class="video-info">
+                  <p style="margin: 0; font-weight: 600; font-size: 14px;">Full Body Scan</p>
+                  <p style="margin: 4px 0 0 0; font-size: 12px; color: rgba(11, 27, 59, .6);">Jess Yoga • 15 min</p>
+                </div>
+              </div>
+            </div>
+              </div>
+            </div></div>
+          </div>
+
+          <div style="grid-column: span 5;">
+            <div class="card testimonial-card">
+              <h2>Gamified Badges</h2>
+              <p class="lead" style="margin-bottom: 16px;">
+                Earn calm skills that match your quiz result.
+              </p>
+
+              <div id="badge-live" class="sr-only" aria-live="polite"></div>
+
+              <div class="badge-grid" id="badge-gallery" aria-label="Badge gallery">
+                <div class="badge" data-badge-id="breathNavigator">
+                  <div class="stamp" aria-hidden="true">B</div>
+                  <h4>Breath Navigator</h4>
+                  <p>Gentle breathing routines for “right now” anxiety.</p>
+                  <div class="claimed" aria-hidden="true"></div>
+                  <button class="btn btn-ghost" data-claim-badge="breathNavigator" type="button">Claim badge</button>
+                </div>
+                <div class="badge" data-badge-id="groundingGuardian">
+                  <div class="stamp" aria-hidden="true">G</div>
+                  <h4>Grounding Guardian</h4>
+                  <p>5-4-3-2-1 grounding and reset rituals.</p>
+                  <div class="claimed" aria-hidden="true"></div>
+                  <button class="btn btn-ghost" data-claim-badge="groundingGuardian" type="button">Claim badge</button>
+                </div>
+                <div class="badge" data-badge-id="curiosityExplorer">
+                  <div class="stamp" aria-hidden="true">C</div>
+                  <h4>Curiosity Explorer</h4>
+                  <p>Support readiness: honest reflection + next steps.</p>
+                  <div class="claimed" aria-hidden="true"></div>
+                  <button class="btn btn-ghost" data-claim-badge="curiosityExplorer" type="button">Claim badge</button>
+                </div>
+              </div>
+
+              <div style="height: 14px;"></div>
+              <button class="btn btn-secondary" id="badge-reset" type="button" style="width:100%;">Reset badges</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tools" aria-label="Interactive tools">
+        <div class="grid" style="align-items: start;">
+          <div style="grid-column: span 7;">
+            <h2 id="quiz-section">Stress Level Self-Assessment</h2>
+            <p class="lead">
+              7-question check-in based on the Perceived Stress Scale (PSS). Rate each on a scale of 0 (Never) to 4 (Very often) over the past month.
+            </p>
+
+            <div id="quiz-live" class="sr-only" aria-live="polite"></div>
+
+            <form id="anxiety-quiz-form" aria-label="Perceived Stress Scale quiz">
+              <div style="margin-bottom: 24px;">
+                <div class="progress" id="quiz-progress" aria-hidden="true" style="margin-bottom: 12px;">
+                  <div></div>
+                </div>
+                <div style="text-align: center; font-size: 14px; color: var(--muted);">
+                  Question <span id="quiz-question-num">1</span> of 7
+                </div>
+              </div>
+
+              <div class="quiz-question" data-question="1" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often have you felt upset, anxious, or stressed?</h3>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q1-0" name="q1" value="0" />
+                    <label for="q1-0">Never (0)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q1-1" name="q1" value="1" />
+                    <label for="q1-1">Almost never (1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q1-2" name="q1" value="2" />
+                    <label for="q1-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q1-3" name="q1" value="3" />
+                    <label for="q1-3">Fairly often (3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q1-4" name="q1" value="4" />
+                    <label for="q1-4">Very often (4)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="2" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often did you feel unable to control important things in your life?</h3>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q2-0" name="q2" value="0" />
+                    <label for="q2-0">Never (0)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q2-1" name="q2" value="1" />
+                    <label for="q2-1">Almost never (1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q2-2" name="q2" value="2" />
+                    <label for="q2-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q2-3" name="q2" value="3" />
+                    <label for="q2-3">Fairly often (3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q2-4" name="q2" value="4" />
+                    <label for="q2-4">Very often (4)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="3" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often have you felt confident about handling personal problems?</h3>
+                <p style="margin: 0 0 12px 0; font-size: 13px; color: var(--muted);">(Reverse score: higher confidence = lower stress)</p>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q3-0" name="q3" value="4" data-original="0" />
+                    <label for="q3-0">Never (0 → 4)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q3-1" name="q3" value="3" data-original="1" />
+                    <label for="q3-1">Almost never (1 → 3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q3-2" name="q3" value="2" data-original="2" />
+                    <label for="q3-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q3-3" name="q3" value="1" data-original="3" />
+                    <label for="q3-3">Fairly often (3 → 1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q3-4" name="q3" value="0" data-original="4" />
+                    <label for="q3-4">Very often (4 → 0)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="4" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often have you felt that things were going your way?</h3>
+                <p style="margin: 0 0 12px 0; font-size: 13px; color: var(--muted);">(Reverse score: more positivity = lower stress)</p>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q4-0" name="q4" value="4" data-original="0" />
+                    <label for="q4-0">Never (0 → 4)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q4-1" name="q4" value="3" data-original="1" />
+                    <label for="q4-1">Almost never (1 → 3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q4-2" name="q4" value="2" data-original="2" />
+                    <label for="q4-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q4-3" name="q4" value="1" data-original="3" />
+                    <label for="q4-3">Fairly often (3 → 1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q4-4" name="q4" value="0" data-original="4" />
+                    <label for="q4-4">Very often (4 → 0)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="5" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often did you find you could not cope with all your responsibilities?</h3>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q5-0" name="q5" value="0" />
+                    <label for="q5-0">Never (0)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q5-1" name="q5" value="1" />
+                    <label for="q5-1">Almost never (1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q5-2" name="q5" value="2" />
+                    <label for="q5-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q5-3" name="q5" value="3" />
+                    <label for="q5-3">Fairly often (3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q5-4" name="q5" value="4" />
+                    <label for="q5-4">Very often (4)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="6" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often have you felt difficulties were piling up faster than you could handle?</h3>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q6-0" name="q6" value="0" />
+                    <label for="q6-0">Never (0)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q6-1" name="q6" value="1" />
+                    <label for="q6-1">Almost never (1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q6-2" name="q6" value="2" />
+                    <label for="q6-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q6-3" name="q6" value="3" />
+                    <label for="q6-3">Fairly often (3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q6-4" name="q6" value="4" />
+                    <label for="q6-4">Very often (4)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-question hidden" data-question="7" style="margin-bottom: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-weight: 750;">How often have you felt angry because of events outside your control?</h3>
+                <div class="choice-list" style="gap: 12px;">
+                  <div class="choice">
+                    <input type="radio" id="q7-0" name="q7" value="0" />
+                    <label for="q7-0">Never (0)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q7-1" name="q7" value="1" />
+                    <label for="q7-1">Almost never (1)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q7-2" name="q7" value="2" />
+                    <label for="q7-2">Sometimes (2)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q7-3" name="q7" value="3" />
+                    <label for="q7-3">Fairly often (3)</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="q7-4" name="q7" value="4" />
+                    <label for="q7-4">Very often (4)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-nav-buttons" style="margin-top: 24px; display: flex; gap: 12px; justify-content: space-between;">
+                <button class="btn btn-secondary" id="quiz-prev" type="button" style="display: none;">← Previous</button>
+                <button class="btn btn-secondary" id="quiz-next" type="button">Next →</button>
+                <button class="btn btn-primary" id="quiz-submit" type="button" style="display: none;">Submit & Get Results</button>
+              </div>
+            </form>
+
+            <div id="quiz-result" style="display: none; margin-top: 24px;">
+              <div class="result">
+                <h3 style="margin-top: 0;">Your Stress Level</h3>
+                <div id="quiz-score" style="margin: 16px 0; font-size: 32px; font-weight: 900; color: var(--accent-1);">—</div>
+                <div id="quiz-band" style="margin: 16px 0; font-size: 18px; font-weight: 750;">—</div>
+                <p id="quiz-recommendation" style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">—</p>
+                <div style="height: 16px;"></div>
+                <div class="hero-cta">
+                  <button class="btn btn-secondary" id="quiz-reset" type="button">Take the Quiz Again</button>
+                  <a class="btn btn-primary" href="#agenda" style="text-decoration: none;">Explore Anxiety Track</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="grid-column: span 5;">
+            <div class="card soft">
+              <h2 style="margin-top:0;">About this assessment</h2>
+              <p class="lead" style="margin-bottom: 16px; font-size: 15px;">
+                This 7-question check-in is based on the widely-used Perceived Stress Scale (PSS), adapted for reflection over the past month.
+              </p>
+              <ul style="margin: 12px 0; padding-left:20px; color: rgba(11, 27, 59, .72); line-height: 1.6;">
+                <li><strong>0–7:</strong> Low stress — you're managing well.</li>
+                <li><strong>8–14:</strong> Moderate stress — try one grounding tool daily.</li>
+                <li><strong>15+:</strong> High stress — consider the videos and expert sessions below.</li>
+              </ul>
+              <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72); font-size: 13px;">
+                <strong>Note:</strong> This is not a medical diagnosis. If you're in crisis, reach out to a mental health professional or crisis line.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" id="agenda-preview" aria-label="Agenda preview">
+        <div class="grid">
+          <div style="grid-column: span 7;">
+            <h2>Anxiety Track, at a glance</h2>
+            <p class="lead">
+              Learn calming techniques from experts—organized into a gentle timeline.
+            </p>
+            <div class="timeline" aria-label="Anxiety Track highlight timeline">
+              <div class="event">
+                <h3>Session 1: Breathe with Safety</h3>
+                <p>How the body learns calm through exhale-first practice.</p>
+              </div>
+              <div class="event">
+                <h3>Session 2: Grounding Tools That Stick</h3>
+                <p>5-4-3-2-1 + “present proof” for racing thoughts.</p>
+              </div>
+              <div class="event">
+                <h3>Session 3: Thought-Compassion Skills</h3>
+                <p>Replacing fear spirals with supportive, honest questions.</p>
+              </div>
+              <div class="event">
+                <h3>Session 4: Support Readiness</h3>
+                <p>How to ask for help and build your next step.</p>
+              </div>
+            </div>
+          </div>
+          <div style="grid-column: span 5;">
+            <div class="card soft">
+              <h2 style="margin-top:0;">Next: meet the experts</h2>
+              <p class="lead" style="margin-bottom: 16px; font-size: 15px;">
+                See bios and short video intros for the Anxiety Track.
+              </p>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#speakers">Explore Speakers</a>
+                <a class="btn btn-secondary" href="#agenda">Open Full Agenda</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero section-tight" id="agenda" aria-label="Anxiety Track full agenda">
+        <div class="hero-wrap">
+          <div class="hero-media" aria-hidden="true">
+            <div class="fallback"></div>
+          </div>
+
+          <div class="hero-overlay">
+            <div class="hero-grid">
+              <div>
+                <div class="pill" style="margin-bottom: 14px;">
+                  A calming timeline for anxious moments
+                </div>
+                <h2 class="hero-tagline" style="margin-bottom: 10px;">
+                  Anxiety Track
+                  <span class="accent">Gentle Sessions</span>
+                </h2>
+                <p class="hero-sub">
+                  A four-part sequence designed to help your nervous system feel safer: breathe first, ground
+                  second, and build support readiness last.
+                </p>
+                <div class="hero-cta">
+                  <a class="btn btn-primary" href="#tools">Take Free Anxiety Quiz</a>
+                  <a class="btn btn-secondary" href="#activities">Try Stress Activities</a>
+                </div>
+              </div>
+
+              <aside class="hero-side" aria-label="Track highlights">
+                <div class="card soft">
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">4</div>
+                    <div>
+                      <strong>Sessions</strong>
+                      <span>One calm step per day</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">3</div>
+                    <div>
+                      <strong>Tool Families</strong>
+                      <span>Breath, grounding, support</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">∞</div>
+                    <div>
+                      <strong>Practice</strong>
+                      <span>Repeat gently as needed</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Anxiety Track timeline">
+        <div class="grid" style="align-items: start;">
+          <div style="grid-column: span 7;">
+            <h2>Anxiety Track — Timeline Highlights</h2>
+            <p class="lead">
+              Each session includes an expert-led explanation, a brief video intro, and a take-home routine.
+            </p>
+
+            <div class="timeline">
+              <div class="event">
+                <h3>1. Breathe with Safety</h3>
+                <p>Exhale-first practice to help your body learn calm as a reflex.</p>
+              </div>
+              <div class="event">
+                <h3>2. Grounding Tools That Stick</h3>
+                <p>5-4-3-2-1 grounding + present-proof questions for racing thoughts.</p>
+              </div>
+              <div class="event">
+                <h3>3. Thought-Compassion Skills</h3>
+                <p>Replace spirals with supportive, honest questions you can trust.</p>
+              </div>
+              <div class="event">
+                <h3>4. Support Readiness</h3>
+                <p>Learn how to ask for help—without shame—so support becomes reachable.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="grid-column: span 5;">
+            <div class="card soft">
+              <h2 style="margin-top:0;">What you’ll take home</h2>
+              <p class="lead" style="margin-bottom: 14px;">
+                Practical outputs that make the next anxious moment easier.
+              </p>
+
+              <div class="choice-list" style="gap: 12px;">
+                <div class="choice" style="margin:0;">
+                  <div style="font-weight: 900; color: var(--accent-2);">Breath</div>
+                  <div style="color: var(--muted);">A short breathing guide you can repeat gently.</div>
+                </div>
+                <div class="choice" style="margin:0;">
+                  <div style="font-weight: 900; color: var(--accent-2);">Grounding</div>
+                  <div style="color: var(--muted);">A worksheet for your senses + one safe detail.</div>
+                </div>
+                <div class="choice" style="margin:0;">
+                  <div style="font-weight: 900; color: var(--accent-2);">Support</div>
+                  <div style="color: var(--muted);">A journal prompt for “what my anxiety is protecting.”</div>
+                </div>
+              </div>
+
+              <div style="height: 16px;"></div>
+              <a class="btn btn-primary" href="#resources" style="width:100%;">Open Resources & FAQs</a>
+              <div style="height: 10px;"></div>
+              <a class="btn btn-secondary" href="#quiz-section" style="width:100%;">Try the Quiz First</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-label="Anxiety Track call to action">
+        <div class="card soft">
+          <div class="two-col" style="align-items: center;">
+            <div>
+              <h2 style="margin-top:0;">Join the Anxiety Track</h2>
+              <p class="lead" style="margin-bottom: 0;">
+                Use the tools, take the prompts, and build your next gentle step.
+              </p>
+            </div>
+            <div style="display:flex; gap: 12px; justify-content:flex-end; flex-wrap: wrap;">
+              <a class="btn btn-primary" href="#tools">Take Free Anxiety Quiz</a>
+              <a class="btn btn-ghost" href="#speakers">Meet the Experts</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Mini FAQ">
+        <div class="card soft">
+          <h2 style="margin-top:0;">FAQ</h2>
+          <div class="faq">
+            <details>
+              <summary>How long are the routines?</summary>
+              <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                Most micro-routines take under 3 minutes so you can try them even during a busy day.
+              </p>
+            </details>
+            <details>
+              <summary>Is this a substitute for therapy?</summary>
+              <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                No. Psyche Summit 0.3 provides educational support. If you need clinical care, consider professional guidance.
+              </p>
+            </details>
+            <details>
+              <summary>What if one tool doesn’t help?</summary>
+              <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                Choose one gentle alternative. The goal is safety, not perfection.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero section-tight" id="speakers" aria-label="Speakers full section">
+        <div class="hero-wrap">
+          <div class="hero-media" aria-hidden="true">
+            <div class="fallback"></div>
+          </div>
+
+          <div class="hero-overlay">
+            <div class="hero-grid">
+              <div>
+                <div class="pill" style="margin-bottom: 14px;">
+                  Lavender calm + expert clarity
+                </div>
+                <h2 class="hero-tagline" style="margin-bottom: 10px;">
+                  Meet the Anxiety
+                  <span class="accent">Track Experts</span>
+                </h2>
+                <p class="hero-sub">
+                  Short video intros, compassionate language, and practical routines—so the next anxious moment
+                  feels more manageable.
+                </p>
+                <div class="hero-cta">
+                  <a class="btn btn-primary" href="#agenda">Open Anxiety Track Agenda</a>
+                  <a class="btn btn-secondary" href="#tools">Take Free Anxiety Quiz</a>
+                </div>
+              </div>
+
+              <aside class="hero-side" aria-label="At-a-glance">
+                <div class="card soft">
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">A</div>
+                    <div>
+                      <strong>Accessible</strong>
+                      <span>Keyboard-friendly interactions</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">T</div>
+                    <div>
+                      <strong>Timeline</strong>
+                      <span>Four sessions, gentle flow</span>
+                    </div>
+                  </div>
+                  <div style="height: 12px;"></div>
+                  <div class="mini-stat">
+                    <div class="mini-badge" aria-hidden="true">S</div>
+                    <div>
+                      <strong>Support</strong>
+                      <span>Tools that feel doable</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-label="Anxiety Track timeline highlights on speakers page">
+        <div class="grid">
+          <div style="grid-column: span 7;">
+            <div class="card soft">
+              <h2 style="margin-top:0;">Anxiety Track — Timeline Highlights</h2>
+              <p class="lead" style="margin-bottom: 18px;">
+                A quick view of the flow you’ll practice with the experts.
+              </p>
+              <div class="timeline">
+                <div class="event">
+                  <h3>Session 1: Exhale-First Calm</h3>
+                  <p>Breathing with safety cues.</p>
+                </div>
+                <div class="event">
+                  <h3>Session 2: Grounding That Matches You</h3>
+                  <p>Sense-based anchors for overwhelm.</p>
+                </div>
+                <div class="event">
+                  <h3>Session 3: Thought-Compassion</h3>
+                  <p>Curious questions for spiral moments.</p>
+                </div>
+                <div class="event">
+                  <h3>Session 4: Support Readiness</h3>
+                  <p>Reaching out in gentle steps.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="grid-column: span 5;">
+            <div class="card testimonial-card">
+              <h2 style="margin-top:0;">Start where you are</h2>
+              <p class="lead" style="margin-bottom: 16px;">
+                Use the quiz and symptom checker on this page to generate a calming micro-plan.
+              </p>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#tools">Open Interactive Tools</a>
+                <a class="btn btn-secondary" href="#activities">Try Stress Activities</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Closing CTA">
+        <div class="card soft">
+          <div class="two-col" style="align-items:center;">
+            <div>
+              <h2 style="margin-top:0;">Your nervous system learns by doing</h2>
+              <p class="lead" style="margin-bottom: 0;">
+                If you feel anxious while exploring, pause, breathe, and choose one gentle step.
+              </p>
+            </div>
+            <div style="display:flex; gap: 12px; justify-content:flex-end; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="#tools">Take Free Anxiety Quiz</a>
+              <a class="btn btn-ghost" href="#agenda">See Agenda</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="activities" aria-label="In-the-moment stress activities">
+        <div class="grid">
+          <div style="grid-column: span 6;">
+            <div class="card soft" id="breath-reset">
+              <h2 style="margin-top:0;">2-Minute Breath Reset</h2>
+              <p class="lead" style="margin-bottom: 12px;">
+                Follow the cue on screen. You only need to do one gentle thing at a time.
+              </p>
+
+              <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                  <label for="breath-duration">Duration</label>
+                  <select id="breath-duration" aria-label="Choose breath reset duration">
+                    <option value="1">1 minute</option>
+                    <option value="2" selected>2 minutes</option>
+                    <option value="3">3 minutes</option>
+                    <option value="5">5 minutes</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Breathing rhythm</label>
+                  <div class="pill" style="width: 100%; justify-content: center;">
+                    Inhale 4 / Exhale 6
+                  </div>
+                </div>
+              </div>
+
+              <div style="height: 14px;"></div>
+
+              <div class="result" style="margin-bottom: 14px;">
+                <div style="display:flex; justify-content: space-between; gap: 12px; align-items: baseline;">
+                  <div>
+                    <div style="font-weight: 900; margin-bottom: 6px;">Current cue</div>
+                    <div id="breath-stage" style="font-size: 16px; font-weight: 800;">Inhale (4)</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-weight: 900; margin-bottom: 6px;">Time left</div>
+                    <div id="breath-time-left" style="font-size: 18px; font-weight: 900;">—</div>
+                  </div>
+                </div>
+
+                <div style="height: 10px;"></div>
+                <div class="progress" id="breath-progress" aria-hidden="true">
+                  <div></div>
+                </div>
+                <div style="margin-top: 10px; color: var(--muted); font-size: 13px;">
+                  Cycles completed: <strong id="breath-cycles">0</strong>
+                </div>
+              </div>
+
+              <div class="hero-cta" style="justify-content: flex-start;">
+                <button class="btn btn-primary" id="breath-start" type="button">Start timer</button>
+                <button class="btn btn-secondary" id="breath-pause" type="button">Pause</button>
+                <a class="btn btn-ghost" href="#agenda" style="text-decoration: none;">See Anxiety Track</a>
+              </div>
+
+              <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72); font-size: 14px;">
+                If breathing feels uncomfortable, reduce intensity: focus on a calmer exhale and shorten the breath.
+              </p>
+            </div>
+          </div>
+
+          <div style="grid-column: span 6;">
+            <div class="card soft" id="grounding-guide">
+              <h2 style="margin-top:0;">5-4-3-2-1 Grounding Checklist</h2>
+              <p class="lead" style="margin-bottom: 12px;">
+                Find one safe detail in each category. Check boxes when you notice something.
+              </p>
+
+              <div class="progress" id="grounding-progress" aria-hidden="true" style="margin-bottom: 12px;">
+                <div></div>
+              </div>
+              <div class="pill" style="width:100%; justify-content:center; margin-bottom: 14px;" aria-live="polite">
+                <span id="grounding-status">Found 0 of 5.</span>
+              </div>
+
+              <form>
+                <div class="choice-list" style="grid-template-columns: 1fr; gap: 10px;">
+                  <div class="choice">
+                    <input type="checkbox" id="gg-see" data-gg-category="see" />
+                    <label for="gg-see" style="margin:0;">I found 1 thing I can see</label>
+                  </div>
+                  <div class="choice">
+                    <input type="checkbox" id="gg-feel" data-gg-category="feel" />
+                    <label for="gg-feel" style="margin:0;">I found 1 thing I can feel</label>
+                  </div>
+                  <div class="choice">
+                    <input type="checkbox" id="gg-hear" data-gg-category="hear" />
+                    <label for="gg-hear" style="margin:0;">I found 1 thing I can hear</label>
+                  </div>
+                  <div class="choice">
+                    <input type="checkbox" id="gg-smell" data-gg-category="smell" />
+                    <label for="gg-smell" style="margin:0;">I found 1 thing I can smell</label>
+                  </div>
+                  <div class="choice">
+                    <input type="checkbox" id="gg-taste" data-gg-category="taste" />
+                    <label for="gg-taste" style="margin:0;">I found 1 thing I can taste</label>
+                  </div>
+                </div>
+              </form>
+
+              <div style="height: 14px;"></div>
+              <div class="result">
+                <div style="font-weight: 900; margin-bottom: 8px;">Next gentle prompt</div>
+                <div id="grounding-next-prompt" style="color: rgba(11, 27, 59, .72);">
+                  Look for something you can see.
+                </div>
+              </div>
+            </div>
+
+            <div style="height: 18px;"></div>
+
+            <div class="card soft" id="calm-action-picker">
+              <h2 style="margin-top:0;">Pick One Calm Micro-Action</h2>
+              <p class="lead" style="margin-bottom: 12px;">
+                Choose one tiny action. Your only job is to start gently.
+              </p>
+
+              <div class="choice-list" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn btn-secondary" type="button" data-pick-action="water">Hydrate</button>
+                <button class="btn btn-secondary" type="button" data-pick-action="tidy">Tiny reset</button>
+                <button class="btn btn-secondary" type="button" data-pick-action="message">Message support</button>
+                <button class="btn btn-secondary" type="button" data-pick-action="outside">Step outside</button>
+              </div>
+
+              <div style="height: 14px;"></div>
+              <div class="result">
+                <div id="calm-action-steps" style="color: rgba(11, 27, 59, .72);">
+                  Select an action above to see gentle steps.
+                </div>
+              </div>
+
+              <div style="height: 12px;"></div>
+              <div class="hero-cta">
+                <button class="btn btn-primary" id="calm-action-start-timer" type="button">Start timer (3 minutes)</button>
+                <div class="pill" id="calm-action-timer-status" style="justify-content:center; min-width: 220px;">Press “Start timer” when you’re ready.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="resources" aria-label="Blog and resources">
+        <div class="grid">
+          <div style="grid-column: span 7;">
+            <h2>Blog & Resources</h2>
+            <p class="lead">
+              Short reads, calming tools, and practical FAQs.
+            </p>
+
+            <div class="two-col">
+              <article class="card soft" style="margin:0;">
+                <h3 style="margin-top:0;">5 Myths About Anxiety</h3>
+                <p style="margin: 0 0 14px 0; color: rgba(11, 27, 59, .72);">
+                  Learn what anxiety is (and isn’t), and how to choose kinder responses.
+                </p>
+                <details>
+                  <summary style="font-weight: 750; cursor: pointer;">Read preview</summary>
+                  <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                    Preview: Anxiety often signals protection—not danger. When we respond with curiosity and
+                    grounding, our body can relearn safety.
+                  </p>
+                </details>
+              </article>
+
+              <article class="card soft" style="margin:0;">
+                <h3 style="margin-top:0;">How to Use a Calm Micro-Plan</h3>
+                <p style="margin: 0 0 14px 0; color: rgba(11, 27, 59, .72);">
+                  A step-by-step template for when your mind feels loud.
+                </p>
+                <details>
+                  <summary style="font-weight: 750; cursor: pointer;">Read preview</summary>
+                  <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                    Choose one tool, set a short timer, and notice one “safe detail.” Repeat gently—no force.
+                  </p>
+                </details>
+              </article>
+            </div>
+
+            <div style="height: 14px;"></div>
+
+            <article class="card testimonial-card" style="margin:0;">
+              <h3 style="margin-top:0;">Free Downloads</h3>
+              <p class="lead" style="margin: 0 0 16px 0; font-size: 15px;">
+                Small, printable tools you can use today. Downloads are created in your browser.
+              </p>
+
+              <div class="two-col">
+                <a
+                  class="btn btn-secondary"
+                  href="#"
+                  data-download-template="breathing"
+                  data-download-title="Breathing Guide"
+                >
+                  Download Breathing Guide
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="#"
+                  data-download-template="grounding"
+                  data-download-title="Grounding Worksheet"
+                >
+                  Download Grounding Worksheet
+                </a>
+              </div>
+              <div style="height: 12px;"></div>
+              <a
+                class="btn btn-secondary"
+                href="#"
+                data-download-template="journal"
+                data-download-title="Anxiety Journal Prompt"
+                style="width:100%; justify-content:center;"
+              >
+                Download Anxiety Journal Prompt
+              </a>
+            </article>
+          </div>
+
+          <div style="grid-column: span 5;">
+            <div class="card soft">
+              <h2 style="margin-top:0;">FAQs</h2>
+              <p class="lead" style="margin-bottom: 16px;">
+                Quick answers for nervous systems and curious minds.
+              </p>
+
+              <div class="faq" id="faq">
+                <details>
+                  <summary>Is this site a medical service?</summary>
+                  <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                    No. Psyche Summit 0.3 offers educational tools and supportive resources. If you need medical
+                    care, consider professional guidance.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>What if breathing feels uncomfortable?</summary>
+                  <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                    Adjust counts to what feels safe. Focus on a calm exhale and keep the routine gentle.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Are the quizzes and polls stored anywhere?</summary>
+                  <p style="margin: 12px 0 0 0; color: rgba(11, 27, 59, .72);">
+                    No. Quiz and poll interactions here are not saved after you refresh.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+            <div style="height: 14px;"></div>
+
+            <div class="card testimonial-card">
+              <h2 style="margin-top:0;">More testimonials</h2>
+              <div class="two-col" style="grid-template-columns: 1fr; gap: 12px;">
+                <figure style="margin:0;">
+                  <blockquote style="margin:0; font-weight: 650;">
+                    “The symptom checker gave me permission to slow down. It felt compassionate.”
+                  </blockquote>
+                  <figcaption style="margin-top: 8px; color: rgba(11, 27, 59, .72); font-size: 13px;">
+                    — Priya
+                  </figcaption>
+                </figure>
+                <figure style="margin:0;">
+                  <blockquote style="margin:0; font-weight: 650;">
+                    “Whitespace matters. I felt calmer just reading the layout.”
+                  </blockquote>
+                  <figcaption style="margin-top: 8px; color: rgba(11, 27, 59, .72); font-size: 13px;">
+                    — Jordan
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-label="Call to action">
+        <div class="card soft">
+          <div class="hero-cta" style="justify-content: space-between;">
+            <div>
+              <h2 style="margin: 0 0 8px 0;">Ready for a calmer next step?</h2>
+              <p class="lead" style="margin: 0; max-width: 60ch;">
+                Start with one routine, then join the Anxiety Track timeline when you’re ready.
+              </p>
+            </div>
+            <div class="hero-cta" style="margin-left:auto;">
+              <a class="btn btn-primary" href="#tools">Take Free Anxiety Quiz</a>
+              <a class="btn btn-secondary" href="#agenda">Open Anxiety Track</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer" aria-label="Footer">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: var(--text);">The Psyche Summit 0.3</strong>
+          <div style="margin-top: 8px;">Unlock Calm: Conquer Anxiety</div>
+          <div style="margin-top: 8px;">Created By Prateek Priyadarshi and Nirban Deep Singh</div>
+        </div>
+        <div>
+          <div style="margin-bottom: 8px;">
+            <a href="#agenda">Anxiety Track</a> • <a href="#speakers">Speakers</a> • <a href="#resources">Resources</a>
+          </div>
+          <div>Built with accessibility and gentle pacing in mind.</div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Download modal">
+      <div class="modal" id="download-modal">
+        <header>
+          <div class="hero-cta" style="justify-content: space-between;">
+            <h3>Downloads</h3>
+            <button class="btn btn-ghost" data-modal-close type="button">Close</button>
+          </div>
+        </header>
+        <div class="modal-body">
+          <div id="download-body">
+            <p>Select a download option above.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
