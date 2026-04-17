@@ -40,18 +40,6 @@ a:hover{ text-decoration: underline; text-underline-offset: 3px; }
   outline-offset: 3px;
 }
 
-.skip-link{
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 12px;
-  transform: translateY(-200%);
-}
-.skip-link:focus{ transform: translateY(0); z-index: 1000; }
-
 .wrap{
   max-width: 1100px;
   margin: 0 auto;
@@ -363,6 +351,33 @@ nav a[aria-current="page"]{
   }
   .hero-cta{
     align-items: stretch;
+  }
+  
+  /* Mobile-specific video gallery improvements */
+  .video-gallery {
+    gap: 12px !important;
+  }
+  
+  .video-card {
+    border-radius: 10px;
+  }
+  
+  .video-info {
+    padding: 10px;
+  }
+  
+  .video-info p {
+    font-size: 13px !important;
+  }
+  
+  /* Better hero spacing on mobile */
+  .hero-overlay {
+    padding: 24px 16px !important;
+  }
+  
+  .pill {
+    font-size: 12px;
+    padding: 6px 10px;
   }
 }
 
@@ -764,28 +779,71 @@ body.theme-speakers{ --accent-1: #1E5BD6; --accent-2: #7E57C2; }
   font-size: 18px;
   line-height: 1;
   color: var(--text);
+  position: relative;
+  z-index: 1001;
+  transition: all 0.2s ease;
 }
+
+.nav-toggle:hover {
+  background: rgba(11,27,59,.05);
+  border-color: rgba(11,27,59,.22);
+}
+
+.nav-toggle:active {
+  transform: scale(0.95);
+}
+
 @media (max-width: 680px){
-  .nav-toggle{ display: flex; align-items: center; }
+  .nav-toggle{ 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+  }
+  
+  nav {
+    position: relative;
+  }
+  
   nav ul{
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 20px;
-    background: rgba(247,251,255,.98);
+    display: none !important;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(247,251,255,.99);
     backdrop-filter: blur(12px);
-    border: 1px solid var(--hairline);
-    border-radius: 18px;
-    padding: 10px;
+    border-bottom: 1px solid var(--hairline);
+    border-radius: 0;
+    padding: 12px 20px;
     flex-direction: column;
     gap: 4px;
-    box-shadow: 0 12px 36px rgba(11,27,59,.12);
-    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(11,27,59,.12);
+    z-index: 1000;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
   }
-  nav ul.open{ display: flex; }
-  nav a{ width: 100%; border-radius: 12px; }
+  
+  nav ul.open{ 
+    display: flex !important;
+  }
+  
+  nav a{ 
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+  
+  nav a:hover {
+    background: rgba(30,91,214,.08);
+  }
 }
-header{ position: relative; }
+
+header{ 
+  position: relative;
+  z-index: 50;
+}
 
 /* ── Active nav link via IntersectionObserver ── */
 nav a.nav-active{
@@ -939,10 +997,59 @@ nav a.nav-active{
 }
 
 /* ── Video Gallery Animations ──────────────── */
+.video-gallery {
+  margin-top: 24px !important;
+  display: grid !important;
+  gap: 16px !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+/* Laptop/Desktop: 3 columns (fixed) */
+@media (min-width: 1200px) {
+  .video-gallery {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* Tablet/Medium: 3 columns */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .video-gallery {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 767px) {
+  .video-gallery {
+    grid-template-columns: 1fr !imp
+  }
+}
+
 .video-card {
   transition: all 0.3s ease;
   border-radius: 8px;
   overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+/* Formal edge-to-edge video gallery section */
+.video-section {
+  padding: 48px 0;
+}
+
+.video-section .grid {
+  gap: 0 0;
+}
+
+.video-section > .grid > div:first-child {
+  grid-column: span 12;
+  padding-bottom: 16px;
+}
+
+.video-section > .grid > div:last-child {
+  grid-column: span 12;
+  padding: 0;
 }
 
 .video-card:hover {
@@ -956,7 +1063,7 @@ nav a.nav-active{
 
 .video-info {
   transition: all 0.3s ease;
-  padding: 8px 0;
+  padding: 12px;
 }
 
 .video-thumbnail {
@@ -1189,6 +1296,1331 @@ nav a.nav-active{
   }
 }
 
+/* ── Tablet-specific optimizations ─────────── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .video-gallery {
+    gap: 14px;
+  }
+  
+  .video-info {
+    padding: 10px;
+  }
+  
+  .hero-overlay {
+    padding: 36px 24px;
+  }
+  
+  .section {
+    padding: 48px 0;
+  }
+}
+
+/* ── Large desktop optimizations ───────────── */
+@media (min-width: 1400px) {
+  .wrap {
+    max-width: 1200px;
+  }
+  
+  .video-gallery {
+    gap: 18px;
+  }
+}
+
+/* ── Enhanced Animations Suite ───────────────────────── */
+
+/* Smooth page load animations */
+body {
+  animation: pageLoadFade 0.4s ease-out;
+}
+
+@keyframes pageLoadFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Section entrance animations */
+.section {
+  animation: sectionSlideUp 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+.section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.section:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.section:nth-child(n+4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes sectionSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced button animations */
+.btn {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(30, 91, 214, 0.35);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.98);
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(11, 27, 59, .05);
+}
+
+/* Card stagger animations */
+.card {
+  animation: cardFadeInScale 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.card:nth-child(n+4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cardFadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(11, 27, 59, 0.12);
+}
+
+/* Input focus animation */
+input[type="text"], 
+input[type="email"], 
+input[type="date"], 
+select, 
+textarea {
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus, 
+input[type="email"]:focus, 
+input[type="date"]:focus, 
+select:focus, 
+textarea:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(30, 91, 214, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Badge grid stagger */
+.badge {
+  animation: badgeSlideIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.badge:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.badge:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.badge:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.badge:nth-child(n+4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes badgeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.badge {
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(30, 91, 214, 0.15);
+}
+
+/* Smooth link underline animation */
+a:not(.btn):not([data-download-template]) {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+a:not(.btn):not([data-download-template])::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-1);
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+a:not(.btn):not([data-download-template]):hover::after {
+  width: 100%;
+}
+
+/* Header animation */
+header {
+  animation: headerSlideDown 0.5s ease-out;
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pill animation */
+.pill {
+  animation: pillFadeIn 0.6s ease-out 0.3s backwards;
+}
+
+@keyframes pillFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Timeline animation */
+.event {
+  animation: eventSlideIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.event:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.event:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.event:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.event:nth-child(n+4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes eventSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mini badge pulse on hover */
+.mini-badge {
+  transition: all 0.3s ease;
+}
+
+.mini-stat:hover .mini-badge {
+  transform: scale(1.1) rotateZ(5deg);
+  box-shadow: 0 4px 12px rgba(30, 91, 214, 0.2);
+}
+
+/* FAQ details animation */
+details {
+  transition: all 0.3s ease;
+}
+
+details[open] summary {
+  animation: summaryBounce 0.4s ease-out;
+}
+
+@keyframes summaryBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] {
+  animation: detailsExpand 0.3s ease-out;
+}
+
+@keyframes detailsExpand {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Result card animation */
+.result {
+  animation: resultSlideUp 0.5s ease-out;
+}
+
+@keyframes resultSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal backdrop smooth animation */
+.modal-backdrop.open {
+  animation: backdropFade 0.2s ease-out;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-backdrop.open .modal {
+  animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Choice hover animation */
+.choice {
+  animation: choiceSlideIn 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+.choice:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.choice:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.choice:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.choice:nth-child(n+4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes choiceSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Avatar animations */
+.avatar {
+  animation: avatarBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.avatar:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.avatar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.avatar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes avatarBounceIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.speaker-card:hover {
+  transition: transform 0.3s ease;
+  transform: translateY(-3px);
+}
+
+/* Scroll button rotation */
+#scroll-top {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#scroll-top:hover {
+  transform: translateY(-4px) rotate(180deg);
+}
+
+/* Progress bar smooth animation */
+.progress > div {
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+/* Navigation link active animation */
+nav a {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+nav a.nav-active {
+  animation: navLinkHighlight 0.3s ease-out;
+}
+
+@keyframes navLinkHighlight {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Speaker card animations */
+.speaker-card {
+  animation: cardFadeInScale 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.speaker-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.speaker-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.speaker-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.speaker-card {
+  transition: all 0.3s ease;
+}
+
+.speaker-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(11, 27, 59, 0.12);
+}
+
+.speaker-card:hover .avatar {
+  transform: scale(1.08) rotateZ(-3deg);
+}
+
+/* Testimonial section animations */
+.testimonial-card {
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(30, 91, 214, 0.2);
+}
+
+/* Poll bar animations */
+.poll-bars {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.bar-row {
+  animation: slideInLeft 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.bar-row:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.bar-row:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.bar-row:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.bar-row:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.bar > div {
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+/* Infographic metric animations */
+.metric {
+  animation: metricSlideIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.metric:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.metric:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.metric:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes metricSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.metric .fill {
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+/* Download button animations */
+[data-download-template] {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+[data-download-template]:hover {
+  transform: translateY(-2px);
+}
+
+[data-download-template]:active {
+  transform: translateY(0);
+}
+
+/* Checkbox and radio animations */
+input[type="checkbox"],
+input[type="radio"] {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  animation: checkboxPulse 0.3s ease-out;
+}
+
+@keyframes checkboxPulse {
+  0% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Breathing exercise animations */
+#breath-stage {
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+
+#breath-stage.inhale {
+  animation: breathStageIn 0.5s ease-out;
+}
+
+#breath-stage.exhale {
+  animation: breathStageOut 0.6s ease-out;
+}
+
+@keyframes breathStageIn {
+  from {
+    color: rgba(11, 27, 59, 0.5);
+    font-size: 16px;
+  }
+  to {
+    color: var(--accent-1);
+    font-size: 18px;
+  }
+}
+
+@keyframes breathStageOut {
+  from {
+    color: rgba(11, 27, 59, 0.5);
+    font-size: 16px;
+  }
+  to {
+    color: var(--accent-2);
+    font-size: 18px;
+  }
+}
+
+/* Grounding guide animations */
+#grounding-guide input {
+  transition: all 0.2s ease;
+}
+
+#grounding-guide input:checked {
+  animation: checkboxPulse 0.3s ease-out;
+}
+
+#grounding-next-prompt {
+  animation: promptFade 0.4s ease-out;
+}
+
+@keyframes promptFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calm action picker animations */
+#calm-action-steps {
+  animation: stepsReveal 0.5s ease-out;
+}
+
+@keyframes stepsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-pick-action] {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+[data-pick-action]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(30, 91, 214, 0.2);
+}
+
+[data-pick-action]:active {
+  transform: translateY(-1px);
+}
+
+/* Countdown animations */
+#countdown-days,
+#countdown-hours,
+#countdown-minutes,
+#countdown-seconds {
+  animation: countdownFlip 0.3s ease-out;
+  display: inline-block;
+}
+
+@keyframes countdownFlip {
+  from {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+/* Badge claim button animations */
+[data-claim-badge] {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+[data-claim-badge]:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+[data-claim-badge]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mini stat animations */
+.mini-stat {
+  transition: all 0.3s ease;
+}
+
+.mini-stat:hover {
+  transform: translateX(2px);
+}
+
+/* Video thumbnail play button animation */
+.video-thumbnail div {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.video-thumbnail:hover div {
+  animation: playButtonBounce 0.4s ease-out;
+}
+
+@keyframes playButtonBounce {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+button:not(.nav-toggle):not(#scroll-top):not(#quiz-submit) {
+  transition: all 0.2s ease;
+}
+
+button:not(.nav-toggle):not(#scroll-top):not(#quiz-submit):hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* FAQ item animations */
+.faq details {
+  animation: faqItemSlideIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.faq details:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.faq details:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.faq details:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.faq details:nth-child(n+4) {
+  animation-delay: 0.2s;
+}
+
+@keyframes faqItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq summary:hover {
+  background: rgba(30, 91, 214, 0.05);
+}
+
+/* Hero tagline animation */
+.hero-tagline {
+  animation: heroTitleReveal 0.7s ease-out 0.1s backwards;
+}
+
+@keyframes heroTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-sub {
+  animation: heroSubtitleReveal 0.7s ease-out 0.2s backwards;
+}
+
+@keyframes heroSubtitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-cta {
+  animation: heroCTAReveal 0.7s ease-out 0.3s backwards;
+}
+
+@keyframes heroCTAReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section heading animations */
+.section h2 {
+  animation: headingSlideIn 0.6s ease-out 0.1s backwards;
+}
+
+@keyframes headingSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.section p.lead {
+  animation: leadTextReveal 0.6s ease-out 0.2s backwards;
+}
+
+@keyframes leadTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft card background gradient animation */
+.card.soft {
+  position: relative;
+}
+
+.card.soft::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(30, 91, 214, 0.08), rgba(126, 87, 194, 0.06), rgba(30, 91, 214, 0.04));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card.soft:hover::before {
+  opacity: 1;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .btn::before {
+    display: none;
+  }
+}
+
+/* ── Additional comprehensive animations ────────────────────────── */
+
+/* Stamp badge animations */
+.badge .stamp {
+  animation: stampSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.badge:nth-child(1) .stamp {
+  animation-delay: 0.15s;
+}
+
+.badge:nth-child(2) .stamp {
+  animation-delay: 0.25s;
+}
+
+.badge:nth-child(3) .stamp {
+  animation-delay: 0.35s;
+}
+
+.badge:nth-child(n+4) .stamp {
+  animation-delay: 0.45s;
+}
+
+@keyframes stampSlideIn {
+  from {
+    opacity: 0;
+    transform: rotateZ(-15deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotateZ(0) scale(1);
+  }
+}
+
+/* Badge content stagger */
+.badge h4,
+.badge p {
+  animation: contentFadeIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.badge:nth-child(1) h4 {
+  animation-delay: 0.2s;
+}
+
+.badge:nth-child(1) p {
+  animation-delay: 0.25s;
+}
+
+.badge:nth-child(2) h4 {
+  animation-delay: 0.3s;
+}
+
+.badge:nth-child(2) p {
+  animation-delay: 0.35s;
+}
+
+.badge:nth-child(3) h4 {
+  animation-delay: 0.4s;
+}
+
+.badge:nth-child(3) p {
+  animation-delay: 0.45s;
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animations for important elements */
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.hero-tagline .accent {
+  animation: colorPulse 2s ease-in-out infinite;
+}
+
+@keyframes colorPulse {
+  0%, 100% {
+    color: var(--accent-2);
+    text-shadow: 0 0 0 rgba(126, 87, 194, 0);
+  }
+  50% {
+    color: var(--accent-2);
+    text-shadow: 0 0 20px rgba(126, 87, 194, 0.3);
+  }
+}
+
+/* Form input label animations */
+label {
+  transition: all 0.2s ease;
+}
+
+input:focus ~ label,
+textarea:focus ~ label {
+  transform: translateY(-2px);
+  color: var(--accent-1);
+}
+
+/* Choice list item specific animations */
+.choice-list {
+  animation: choiceListReveal 0.6s ease-out;
+}
+
+@keyframes choiceListReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.choice {
+  border-radius: 18px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: rgba(30, 91, 214, 0.12);
+  border-color: rgba(30, 91, 214, 0.22);
+  transform: translateX(3px);
+}
+
+.choice input:focus {
+  outline: none;
+}
+
+.choice input:focus-visible + label {
+  color: var(--accent-1);
+  font-weight: 700;
+}
+
+/* Timeline dot animations */
+.event:before {
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+.event:first-child:before {
+  animation-delay: 0s;
+}
+
+.event:nth-child(2):before {
+  animation-delay: -0.3s;
+}
+
+.event:nth-child(3):before {
+  animation-delay: -0.6s;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(30, 91, 214, 0.7);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px rgba(30, 91, 214, 0);
+  }
+}
+
+/* Soft shadow on hover for various elements */
+.event:hover {
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}
+
+/* Avatar ring effect on hover */
+.avatar {
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 rgba(30, 91, 214, 0.2);
+}
+
+.speaker-card:hover .avatar {
+  box-shadow: 0 0 0 6px rgba(30, 91, 214, 0.15);
+}
+
+/* Smooth state transitions */
+.badge.claimed {
+  animation: claimPulse 0.4s ease-out;
+}
+
+@keyframes claimPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Question counter animations */
+#quiz-question-num {
+  animation: counterSlide 0.3s ease-out;
+  display: inline-block;
+}
+
+@keyframes counterSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth result display */
+#quiz-result h3,
+#symptom-headline {
+  animation: resultHeading 0.5s ease-out;
+}
+
+@keyframes resultHeading {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth countdown numbers */
+.bar-row:hover {
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}
+
+/* Breathing guide stage transitions */
+#breath-time-left {
+  animation: timeFlip 0.3s ease-out;
+  display: inline-block;
+  min-width: 30px;
+}
+
+@keyframes timeFlip {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+
+/* Grounding guide checkbox animations */
+#grounding-guide .choice input:checked ~ label {
+  animation: labelCheck 0.3s ease-out;
+}
+
+@keyframes labelCheck {
+  from {
+    transform: scale(0.95);
+    color: var(--text);
+  }
+  to {
+    transform: scale(1);
+    color: var(--accent-1);
+  }
+}
+
+/* Action picker button group animations */
+#calm-action-picker .choice:first-child {
+  animation-delay: 0.05s;
+}
+
+#calm-action-picker .choice:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+#calm-action-picker .choice:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+#calm-action-picker .choice:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+/* Smooth text transitions */
+#grounding-status,
+#grounding-next-prompt,
+#calm-action-timer-status,
+#symptom-live,
+#poll-live,
+#badge-live {
+  transition: all 0.2s ease;
+}
+
+/* Loading animation for elements */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(90deg, rgba(11, 27, 59, 0.05), rgba(11, 27, 59, 0.12), rgba(11, 27, 59, 0.05));
+  background-size: 1000px 100%;
+}
+
+/* Smooth modal footer animations */
+.modal-body {
+  animation: modalBodyReveal 0.4s ease-out;
+}
+
+@keyframes modalBodyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Download link animations */
+[data-download-template] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-download-template]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.5s ease;
+}
+
+[data-download-template]:hover::after {
+  left: 100%;
+}
+
+/* Smooth page transitions */
+main {
+  animation: mainFadeIn 0.5s ease-out;
+}
+
+@keyframes mainFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 </style>
     <script>
 /* Shared client-side interactivity for the Psyche Summit 0.3 */
@@ -1243,22 +2675,22 @@ nav a.nav-active{
   function quizBand(score) {
     if (score <= 9) {
       return {
-        label: "Calm Builder",
-        description: "You’re practicing recovery-ready skills. Keep momentum with small, steady steps.",
-        next: "Try the Symptom Checker to choose a gentle plan for today."
+        label: "You're Strong",
+        description: "You’re managing well. Keep calm tools close.",
+        next: ""
       };
     }
     if (score <= 19) {
       return {
-        label: "Steady Growth",
-        description: "You’re building insight and resilience. You’ll benefit from consistent grounding tools.",
-        next: "Explore badge tips below and complete one grounding routine."
+        label: "Some Stress—You're Resilient",
+        description: "You’re You feel pressure but are handling it.’ Try a tool below.",
+        next: ""
       };
     }
     return {
-      label: "Needs Support",
-      description: "You may be experiencing intense anxiety. Gentle support tools can help in the moment.",
-      next: "Take the Free Anxiety Quiz again after trying a grounding step—then consider reaching out for help."
+      label: "Too Much Stress—You're Strong",
+        description: "High stress but you're strong. Use a tool, reach out if needed.",
+      next: ""
     };
   }
 
@@ -1987,7 +3419,7 @@ nav a.nav-active{
 
         // Create iframe
         const iframe = document.createElement("iframe");
-        iframe.style.cssText = "position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;";
+        iframe.style.cssText = "position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; animation: fadeInUp 0.5s ease-out;";
         iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
         iframe.title = thumb.getAttribute("data-video-id");
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -2009,6 +3441,99 @@ nav a.nav-active{
     }
   }
 
+  function addAnimationClassOnInteraction() {
+    // Add animation triggers to form elements
+    const inputs = $all("input, textarea, select");
+    inputs.forEach(input => {
+      input.addEventListener("focus", () => {
+        input.style.animation = "none";
+        void input.offsetWidth; // Trigger reflow
+        input.style.animation = "";
+      });
+    });
+
+    // Add animation to buttons on click
+    const buttons = $all("button, [role='button']");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!btn.classList.contains("btn")) {
+          btn.style.animation = "none";
+          void btn.offsetWidth;
+          btn.style.animation = "";
+        }
+      });
+    });
+
+    // Add stagger to choice items when quiz loads
+    const choiceItems = $all(".choice");
+    choiceItems.forEach((choice, index) => {
+      choice.style.animationDelay = `${index * 0.05}s`;
+    });
+
+    // Add animations to dynamically revealed elements
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach(mutation => {
+        if (mutation.type === 'attributes') {
+          const el = mutation.target;
+          if (!el.classList.contains('hidden') && el.style.display !== 'none') {
+            el.style.animation = "fadeInUp 0.5s ease-out";
+          }
+        }
+      });
+    });
+
+    const configToWatch = { attributes: true, attributeFilter: ['class', 'style'] };
+    const elementsToWatch = $all("[data-quiz-result], #quiz-result, #symptom-result, #poll-results");
+    elementsToWatch.forEach(el => observer.observe(el, configToWatch));
+  }
+
+  function addHoverEffectsToCards() {
+    const cards = $all(".card, .badge, .video-card");
+    cards.forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        card.style.transition = "all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)";
+      });
+    });
+  }
+
+  function addProgressBarAnimations() {
+    // Animate progress bars when they appear
+    const progressBars = $all(".progress");
+    progressBars.forEach(bar => {
+      const fill = $("div", bar);
+      if (fill) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              fill.style.animation = "slideInLeft 0.6s ease-out";
+            }
+          });
+        }, { threshold: 0.5 });
+        observer.observe(bar);
+      }
+    });
+  }
+
+  function breathStageAnimation() {
+    const stageEl = $("#breath-stage");
+    if (!stageEl) return;
+    
+    // Watch for text changes and add animation
+    const originalSetter = stageEl.__lookupSetter__('textContent');
+    Object.defineProperty(stageEl, 'textContent', {
+      set: function(val) {
+        this.style.animation = "none";
+        void this.offsetWidth;
+        if (val && val.includes('Inhale')) {
+          this.style.animation = "breathStageIn 0.5s ease-out";
+        } else if (val && val.includes('Exhale')) {
+          this.style.animation = "breathStageOut 0.6s ease-out";
+        }
+        originalSetter?.call(this, val) || this.textContent === val;
+      }
+    });
+  }
+
   function init() {
     renderBadgeClaimsUI();
     attachQuiz();
@@ -2023,6 +3548,10 @@ nav a.nav-active{
     attachGroundingGuide();
     attachCalmActionPicker();
     attachVideoThumbnails();
+    addAnimationClassOnInteraction();
+    addHoverEffectsToCards();
+    addProgressBarAnimations();
+    breathStageAnimation();
   }
 
   if (document.readyState === "loading") {
@@ -2035,19 +3564,60 @@ nav a.nav-active{
 
   /* ── Mobile nav toggle ─────────────────────── */
   (function(){
-    const btn = document.getElementById('nav-toggle');
-    const navUl = document.querySelector('nav ul');
-    if (!btn || !navUl) return;
-    btn.addEventListener('click', () => {
-      const open = navUl.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', e => {
-      if (!btn.contains(e.target) && !navUl.contains(e.target)) {
-        navUl.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+    function initNavToggle() {
+      const btn = document.getElementById('nav-toggle');
+      const navUl = document.querySelector('nav ul');
+      const navLinks = document.querySelectorAll('nav a');
+      
+      if (!btn || !navUl) {
+        console.warn('Nav toggle elements not found');
+        return;
       }
-    });
+      
+      // Toggle menu on button click
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = navUl.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.focus();
+      });
+      
+      // Close menu when a link is clicked
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navUl.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', (e) => {
+        const isMenuOpen = navUl.classList.contains('open');
+        const clickedOutside = !btn.contains(e.target) && !navUl.contains(e.target);
+        
+        if (isMenuOpen && clickedOutside) {
+          navUl.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      
+      // Close menu on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navUl.classList.contains('open')) {
+          navUl.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.focus();
+        }
+      });
+    }
+    
+    // Wait for DOM to be ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNavToggle);
+    } else {
+      initNavToggle();
+    }
   })();
 
   /* ── Active nav via IntersectionObserver ───── */
@@ -2096,8 +3666,6 @@ nav a.nav-active{
 </script>
   </head>
   <body class="theme-index">
-    <a class="skip-link" href="#main">Skip to main content</a>
-
     <header>
       <div class="wrap">
         <div class="topbar">
@@ -2112,10 +3680,10 @@ nav a.nav-active{
           <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle">☰</button>
           <nav aria-label="Primary navigation">
             <ul>
-              <li><a href="index.html">Home</a></li>
+              <li><a href="#main">Home</a></li>
+              <li><a href="#tools">Get Started</a></li>
               <li><a href="#agenda">Anxiety Track</a></li>
-              <li><a href="#speakers">Speakers</a></li>
-              <li><a href="#resources">Resources</a></li>
+              <li><a href="#faq-section">FAQ</a></li>
             </ul>
           </nav>
         </div>
@@ -2141,7 +3709,7 @@ nav a.nav-active{
                 </h1>
 
                 <p class="hero-sub">
-                  Gentle guidance, interactive tools, and expert-led “Anxiety Track” sessions designed to help you
+                  Gentle guidance, interactive tools, and expert-led content in your Anxiety Track designed to help you
                   feel safer—step by step.
                 </p>
 
@@ -2191,15 +3759,16 @@ nav a.nav-active{
         </div>
       </section>
 
-      <section class="section" aria-label="Social proof">
+      <section class="section video-section" aria-label="Social proof">
         <div class="grid" style="align-items: start;">
-          <div style="grid-column: span 7;">
+          <div style="grid-column: span 12;">
             <h2>Guided Stress Reduction Videos</h2>
             <p class="lead">
               Expert-led videos to calm your nervous system. Choose what works for you.
             </p>
-
-            <div class="video-gallery" style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+          </div>
+          <div style="grid-column: span 12;">
+            <div class="video-gallery">
               <!-- Video 1 -->
               <div class="video-card" style="animation: fadeInUp 0.6s ease-out 0.1s backwards;">
                 <div class="video-thumbnail" data-video-id="z6X5oEIg6Ak" style="position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
@@ -2270,11 +3839,14 @@ nav a.nav-active{
                 </div>
               </div>
             </div>
-              </div>
-            </div></div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div style="grid-column: span 5;">
+      <section class="section" aria-label="Gamified badges">
+        <div class="grid" style="align-items: start;">
+          <div style="grid-column: span 12;">
             <div class="card testimonial-card">
               <h2>Gamified Badges</h2>
               <p class="lead" style="margin-bottom: 16px;">
@@ -2564,24 +4136,24 @@ nav a.nav-active{
           <div style="grid-column: span 7;">
             <h2>Anxiety Track, at a glance</h2>
             <p class="lead">
-              Learn calming techniques from experts—organized into a gentle timeline.
+              Discover expert-led modules designed to help you learn calming techniques at your own pace.
             </p>
             <div class="timeline" aria-label="Anxiety Track highlight timeline">
               <div class="event">
-                <h3>Session 1: Breathe with Safety</h3>
-                <p>How the body learns calm through exhale-first practice.</p>
+                <h3>Module 1: Breathe with Safety</h3>
+                <p>Learn how your body learns calm through exhale-first practice.</p>
               </div>
               <div class="event">
-                <h3>Session 2: Grounding Tools That Stick</h3>
-                <p>5-4-3-2-1 + “present proof” for racing thoughts.</p>
+                <h3>Module 2: Grounding Tools That Stick</h3>
+                <p>Master 5-4-3-2-1 with “present proof” for racing thoughts.</p>
               </div>
               <div class="event">
-                <h3>Session 3: Thought-Compassion Skills</h3>
-                <p>Replacing fear spirals with supportive, honest questions.</p>
+                <h3>Module 3: Thought-Compassion Skills</h3>
+                <p>Discover how to replace fear spirals with supportive, honest questions.</p>
               </div>
               <div class="event">
-                <h3>Session 4: Support Readiness</h3>
-                <p>How to ask for help and build your next step.</p>
+                <h3>Module 4: Support Readiness</h3>
+                <p>Practice asking for help and building your next step.</p>
               </div>
             </div>
           </div>
@@ -2617,7 +4189,7 @@ nav a.nav-active{
                   <span class="accent">Gentle Sessions</span>
                 </h2>
                 <p class="hero-sub">
-                  A four-part sequence designed to help your nervous system feel safer: breathe first, ground
+                  A four-part learning track designed to help your nervous system feel safer: breathe first, ground
                   second, and build support readiness last.
                 </p>
                 <div class="hero-cta">
@@ -2663,13 +4235,13 @@ nav a.nav-active{
           <div style="grid-column: span 7;">
             <h2>Anxiety Track — Timeline Highlights</h2>
             <p class="lead">
-              Each session includes an expert-led explanation, a brief video intro, and a take-home routine.
+              Each module includes an expert-led explanation, a brief video intro, and a take-home routine.
             </p>
 
             <div class="timeline">
               <div class="event">
                 <h3>1. Breathe with Safety</h3>
-                <p>Exhale-first practice to help your body learn calm as a reflex.</p>
+                <p>Discover exhale-first practice to help your body learn calm as a reflex.</p>
               </div>
               <div class="event">
                 <h3>2. Grounding Tools That Stick</h3>
@@ -2677,11 +4249,11 @@ nav a.nav-active{
               </div>
               <div class="event">
                 <h3>3. Thought-Compassion Skills</h3>
-                <p>Replace spirals with supportive, honest questions you can trust.</p>
+                <p>Learn to replace spirals with supportive, honest questions you can trust.</p>
               </div>
               <div class="event">
                 <h3>4. Support Readiness</h3>
-                <p>Learn how to ask for help—without shame—so support becomes reachable.</p>
+                <p>Practice asking for help—without shame—so support becomes reachable.</p>
               </div>
             </div>
           </div>
@@ -2734,7 +4306,7 @@ nav a.nav-active{
         </div>
       </section>
 
-      <section class="section" aria-label="Mini FAQ">
+      <section class="section" id="faq-section" aria-label="Mini FAQ">
         <div class="card soft">
           <h2 style="margin-top:0;">FAQ</h2>
           <div class="faq">
@@ -2828,19 +4400,19 @@ nav a.nav-active{
               </p>
               <div class="timeline">
                 <div class="event">
-                  <h3>Session 1: Exhale-First Calm</h3>
+                  <h3>Module 1: Exhale-First Calm</h3>
                   <p>Breathing with safety cues.</p>
                 </div>
                 <div class="event">
-                  <h3>Session 2: Grounding That Matches You</h3>
+                  <h3>Module 2: Grounding That Matches You</h3>
                   <p>Sense-based anchors for overwhelm.</p>
                 </div>
                 <div class="event">
-                  <h3>Session 3: Thought-Compassion</h3>
+                  <h3>Module 3: Thought-Compassion</h3>
                   <p>Curious questions for spiral moments.</p>
                 </div>
                 <div class="event">
-                  <h3>Session 4: Support Readiness</h3>
+                  <h3>Module 4: Support Readiness</h3>
                   <p>Reaching out in gentle steps.</p>
                 </div>
               </div>
